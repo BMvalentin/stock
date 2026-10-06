@@ -1,7 +1,7 @@
 import { cache } from "react";
 import { redirect } from "next/navigation";
-import { auth } from "@/auth";
-import { prisma } from "@/lib/prisma/cliente";
+import { auth0 } from "@/lib/autenticacion/auth0";
+import { resolverUsuarioLocal } from "@/lib/autenticacion/resolverUsuarioLocal";
 import type { Rol } from "@/generated/prisma/enums";
 
 export type UsuarioSesion = {
@@ -11,30 +11,27 @@ export type UsuarioSesion = {
   rol: Rol;
 };
 
-// Autorización de servidor: valida la sesión y vuelve a leer el usuario desde
-// la base de datos para reflejar cambios de rol o desactivaciones inmediatas.
-// `cache` deduplica la lectura de usuario cuando el layout y la página la
-// invocan en la misma request (una sola consulta por render).
+// Autorización de servidor: valida la sesión de Auth0 y vuelve a leer el
+// usuario desde la base para reflejar cambios de rol o desactivaciones
+// inmediatas (Auth0 autentica; la aplicación autoriza). `cache` deduplica la
+// lectura cuando el layout y la página la invocan en la misma request.
 export const requerirSesion = cache(async (): Promise<UsuarioSesion> => {
-  const sesion = await auth();
+  const sesion = await auth0.getSession();
 
-  if (!sesion?.user?.id) {
+  if (!sesion?.user?.sub) {
     redirect("/login");
   }
 
-  const usuario = await prisma.user.findUnique({
-    where: { id: sesion.user.id },
-    select: { id: true, name: true, email: true, rol: true, activo: true },
-  });
+  const usuario = await resolverUsuarioLocal(
+    sesion.user.sub,
+    sesion.user.email,
+  );
 
-  if (!usuario || !usuario.activo) {
-    redirect("/login");
+  if (!usuario) {
+    // Sesión de Auth0 válida pero sin usuario local activo: se cierra sesión
+    // para no dejar una sesión utilizable sin autorización.
+    redirect("/auth/logout?returnTo=/login");
   }
 
-  return {
-    id: usuario.id,
-    nombre: usuario.name,
-    email: usuario.email,
-    rol: usuario.rol,
-  };
+  return usuario;
 });

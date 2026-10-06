@@ -28,13 +28,11 @@ const MODELOS_A_LIMPIAR = [
   "empleado",
 ] as const;
 
-// Nunca se tocan: usuarios, credenciales/cuentas OAuth y configuración global
-// necesaria para que la aplicación funcione.
+// Nunca se tocan: usuarios y configuración global necesaria para que la
+// aplicación funcione. Las credenciales las gestiona Auth0 (ya no hay tablas
+// de cuentas OAuth locales).
 const MODELOS_CONSERVADOS = [
   "user",
-  "account",
-  "session",
-  "verificationToken",
   "metodoPago",
   "configuracionGeneral",
   "configuracionEnvio",
@@ -110,10 +108,8 @@ async function verificar(prisma: PrismaClient): Promise<void> {
   }
 
   const usuarios = await obtenerDelegado(prisma, "user").count();
-  const cuentas = await obtenerDelegado(prisma, "account").count();
 
   console.log(`  usuarios conservados: ${usuarios}`);
-  console.log(`  cuentas OAuth conservadas: ${cuentas}`);
 
   if (usuarios === 0) {
     correcto = false;

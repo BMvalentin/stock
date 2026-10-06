@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { ChevronDown, LogOut } from "lucide-react";
-import { cerrarSesion } from "@/acciones/autenticacion/cerrarSesion";
 import { ETIQUETAS_ROL } from "@/constantes/roles";
 import type { Rol } from "@/generated/prisma/enums";
 
@@ -60,16 +59,14 @@ export function MenuUsuario({
               <p className="truncate text-xs text-zinc-500">{email}</p>
             </div>
             <div className="my-1 h-px bg-zinc-100" />
-            <form action={cerrarSesion}>
-              <button
-                type="submit"
-                role="menuitem"
-                className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm text-zinc-700 transition-colors hover:bg-zinc-100"
-              >
-                <LogOut className="h-4 w-4" strokeWidth={1.75} />
-                Cerrar sesión
-              </button>
-            </form>
+            <a
+              href="/auth/logout?returnTo=/login"
+              role="menuitem"
+              className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm text-zinc-700 transition-colors hover:bg-zinc-100"
+            >
+              <LogOut className="h-4 w-4" strokeWidth={1.75} />
+              Cerrar sesión
+            </a>
           </div>
         </>
       ) : null}

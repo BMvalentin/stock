@@ -45,14 +45,6 @@ export function FormularioEmpleado({
         requerido
         error={estado.errores?.email?.[0]}
       />
-      <CampoTexto
-        etiqueta="Contraseña"
-        name="contrasena"
-        type="password"
-        requerido
-        ayuda="Mínimo 8 caracteres."
-        error={estado.errores?.contrasena?.[0]}
-      />
       <CampoSelect
         etiqueta="Rol"
         name="rol"

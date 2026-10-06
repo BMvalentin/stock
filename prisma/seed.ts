@@ -1,5 +1,4 @@
 import "dotenv/config";
-import bcrypt from "bcryptjs";
 import { PrismaClient } from "../src/generated/prisma/client";
 import { crearAdaptador } from "../src/lib/prisma/crearAdaptador";
 import type { EstadoPago, EstadoPedido } from "../src/generated/prisma/enums";
@@ -10,18 +9,15 @@ async function sembrarAdministrador(): Promise<void> {
   const email = (process.env.ADMIN_EMAIL ?? "admin@ejemplo.com")
     .trim()
     .toLowerCase();
-  const contrasena = process.env.ADMIN_PASSWORD ?? "cambiar-esta-clave";
-  const passwordHash = await bcrypt.hash(contrasena, 12);
 
   const admin = await prisma.user.upsert({
     where: { email },
-    update: { rol: "ADMIN", activo: true, passwordHash },
+    update: { rol: "ADMIN", activo: true },
     create: {
       email,
       name: "Administrador",
       rol: "ADMIN",
       activo: true,
-      passwordHash,
       empleado: { create: {} },
     },
   });

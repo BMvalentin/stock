@@ -17,7 +17,6 @@ export async function accionCrearEmpleado(
   const resultado = esquemaEmpleado.safeParse({
     nombre: formData.get("nombre"),
     email: formData.get("email"),
-    contrasena: formData.get("contrasena"),
     rol: formData.get("rol"),
   });
 

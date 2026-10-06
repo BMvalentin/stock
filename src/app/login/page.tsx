@@ -1,16 +1,17 @@
 import { redirect } from "next/navigation";
-import { auth } from "@/auth";
+import { auth0 } from "@/lib/autenticacion/auth0";
 import { FormularioLogin } from "@/componentes/autenticacion/FormularioLogin";
-import { googleHabilitado } from "@/lib/configuracion/googleHabilitado";
 
 export const metadata = { title: "Iniciar sesión" };
 
 export default async function PaginaLogin() {
-  const sesion = await auth();
+  const sesion = await auth0.getSession();
 
   if (sesion?.user) {
     redirect("/admin");
   }
+
+  const googleHabilitado = process.env.AUTH0_GOOGLE_HABILITADO === "true";
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-zinc-100 p-6">

@@ -1,31 +1,40 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { auth0 } from "@/lib/autenticacion/auth0";
 import { nivelRequeridoParaRuta } from "@/lib/seguridad/nivelRequeridoParaRuta";
 
-// Gate optimista de navegación para el panel. Comprueba la presencia de la
-// cookie de sesión de Auth.js y, si falta, redirige al login antes de renderizar
-// cualquier ruta que exija autenticación. NO es la frontera de seguridad: el rol
-// y la vigencia de la sesión se validan en el servidor (layout de (soloAdmin),
-// `requerirAdmin` y cada Server Action). Se ejecuta en runtime Node.js
-// (default en Next 16).
-const COOKIES_SESION = [
-  "authjs.session-token",
-  "__Secure-authjs.session-token",
-];
+// Punto de entrada de Auth0 y gate optimista de navegación para el panel.
+//
+// `auth0.middleware` monta las rutas /auth/* (login, logout, callback, ...) y
+// refresca la sesión. Sobre /admin y /empleado se comprueba la sesión y, si
+// falta, se redirige al login antes de renderizar. NO es la frontera de
+// seguridad: el rol y la vigencia se validan en el servidor (layouts,
+// `requerirAdmin`/`requerirEmpleado` y cada Server Action).
+export async function proxy(request: NextRequest) {
+  const respuestaAuth = await auth0.middleware(request);
 
-export function proxy(request: NextRequest) {
+  // Rutas de Auth0: las gestiona el SDK.
+  if (request.nextUrl.pathname.startsWith("/auth")) {
+    return respuestaAuth;
+  }
+
   const nivel = nivelRequeridoParaRuta(request.nextUrl.pathname);
 
   if (nivel === "PUBLICO") {
-    return NextResponse.next();
+    return respuestaAuth;
   }
 
-  const tieneSesion = COOKIES_SESION.some((nombre) =>
-    request.cookies.has(nombre),
-  );
+  // Las Server Actions llegan como POST con cabecera `next-action`. Redirigir
+  // aquí no navega el navegador: se dejan pasar para que el redirect ocurra
+  // dentro de la action (vía `requerirSesion`).
+  if (request.headers.has("next-action")) {
+    return respuestaAuth;
+  }
 
-  if (tieneSesion) {
-    return NextResponse.next();
+  const sesion = await auth0.getSession(request);
+
+  if (sesion) {
+    return respuestaAuth;
   }
 
   const url = new URL("/login", request.url);
@@ -34,5 +43,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/empleado/:path*"],
+  matcher: ["/auth/:path*", "/admin/:path*", "/empleado/:path*"],
 };
