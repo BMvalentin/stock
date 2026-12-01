@@ -72,10 +72,8 @@ en desarrollo local es válido `AUTH_URL="http://localhost:3000"`.
 ## Aplicación móvil y notificaciones
 
 Con el sitio desplegado por HTTPS, abrí **Aplicación móvil** desde el menú
-de usuario y tocá **Instalar aplicación** si el navegador ofrece ese botón.
-El modal también muestra los pasos manuales para Android y iPhone cuando
-corresponde. En iPhone, abrí Stock desde su ícono para activar los avisos
-(iOS 16.4 o posterior).
+de usuario y tocá **Instalar**. Confirmá la instalación en el navegador
+o seguí los pasos que muestra el modal en iPhone.
 
 Para habilitar el envío, ejecutá `npx web-push generate-vapid-keys` y
 configurá estas variables en Vercel para Production.
@@ -87,9 +85,11 @@ configurá estas variables en Vercel para Production.
 | `VAPID_SUBJECT` | Correo de contacto, por ejemplo `mailto:contacto@ejemplo.com`. |
 
 Volvé a desplegar para aplicar las variables y la migración de suscripciones.
-En el celular, iniciá sesión y elegí **Aplicación móvil → Configurar
-notificaciones**. Tocá **Activar notificaciones**, concedé el permiso y
-elegí **Enviar prueba**. Cada dispositivo se activa por separado.
+Al abrir Stock desde su ícono por primera vez, elegí **Activar** y aceptá
+el permiso del sistema. Si todavía no iniciaste sesión, la suscripción se
+vincula al entrar. En iPhone los avisos requieren iOS 16.4 o posterior.
+Desde **Notificaciones** en el menú de usuario podés cambiar la
+configuración y elegir **Enviar prueba**.
 
 ## Roles
 

@@ -1,9 +1,11 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { ChevronDown, LogOut, Smartphone } from "lucide-react";
+import { useContext, useRef, useState } from "react";
+import Link from "next/link";
+import { Bell, ChevronDown, LogOut, Smartphone } from "lucide-react";
 import { ModalInstalacionStock } from "@/componentes/instalacion/ModalInstalacionStock";
 import { ETIQUETAS_ROL } from "@/constantes/roles";
+import { ContextoInstalacionStock } from "@/lib/instalacion/ContextoInstalacionStock";
 import type { Rol } from "@/generated/prisma/enums";
 
 export function MenuUsuario({
@@ -18,6 +20,7 @@ export function MenuUsuario({
   const [abierto, setAbierto] = useState(false);
   const [instalacionAbierta, setInstalacionAbierta] = useState(false);
   const botonMenu = useRef<HTMLButtonElement>(null);
+  const instalacion = useContext(ContextoInstalacionStock);
   const inicial = (nombre ?? email).charAt(0).toUpperCase();
 
   return (
@@ -63,20 +66,31 @@ export function MenuUsuario({
               <p className="truncate text-xs text-zinc-500">{email}</p>
             </div>
             <div className="my-1 h-px bg-zinc-100" />
-            <button
-              type="button"
+            {!instalacion?.instalada && (
+              <button
+                type="button"
+                role="menuitem"
+                aria-haspopup="dialog"
+                onClick={() => {
+                  botonMenu.current?.focus();
+                  setAbierto(false);
+                  setInstalacionAbierta(true);
+                }}
+                className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm text-zinc-700 transition-colors hover:bg-zinc-100"
+              >
+                <Smartphone className="h-4 w-4" strokeWidth={1.75} />
+                Aplicación móvil
+              </button>
+            )}
+            <Link
+              href="/aplicacion-movil"
               role="menuitem"
-              aria-haspopup="dialog"
-              onClick={() => {
-                botonMenu.current?.focus();
-                setAbierto(false);
-                setInstalacionAbierta(true);
-              }}
+              onClick={() => setAbierto(false)}
               className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm text-zinc-700 transition-colors hover:bg-zinc-100"
             >
-              <Smartphone className="h-4 w-4" strokeWidth={1.75} />
-              Aplicación móvil
-            </button>
+              <Bell className="h-4 w-4" strokeWidth={1.75} />
+              Notificaciones
+            </Link>
             <a
               href="/auth/logout?returnTo=/login"
               role="menuitem"

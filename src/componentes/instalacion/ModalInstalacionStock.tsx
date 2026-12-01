@@ -1,11 +1,8 @@
 "use client";
 
-import { useContext } from "react";
-import Link from "next/link";
-import { Download } from "lucide-react";
+import { useContext, useState } from "react";
 import { InstruccionesInstalacionStock } from "@/componentes/instalacion/InstruccionesInstalacionStock";
 import { Boton } from "@/componentes/ui/Boton";
-import { estilosBoton } from "@/componentes/ui/estilosBoton";
 import { Modal } from "@/componentes/ui/Modal";
 import { ContextoInstalacionStock } from "@/lib/instalacion/ContextoInstalacionStock";
 
@@ -16,33 +13,43 @@ export function ModalInstalacionStock({
   abierto: boolean;
   alCerrar: () => void;
 }) {
-  const instalacion = useContext(ContextoInstalacionStock);
-
   return (
     <Modal ancho="sm" abierto={abierto} alCerrar={alCerrar} titulo="Instalar Stock">
-      <div className="space-y-5">
-        <div className="text-sm leading-relaxed text-zinc-600">
-          {instalacion?.instalada ? (
-            <p role="status">Stock ya está instalado en este dispositivo.</p>
-          ) : instalacion?.disponible || instalacion?.instalando ? (
-            <p>Instalá Stock para abrir el panel desde el ícono de la aplicación.</p>
-          ) : (
-            <InstruccionesInstalacionStock />
-          )}
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          {!instalacion?.instalada && (instalacion?.disponible || instalacion?.instalando) && (
-            <Boton onClick={instalacion.instalar} cargando={instalacion.instalando}>
-              {!instalacion.instalando && <Download className="size-4" aria-hidden="true" />}
-              {instalacion.instalando ? "Confirmá en el navegador" : "Instalar aplicación"}
-            </Boton>
-          )}
-          <Link href="/aplicacion-movil" className={estilosBoton("secundario")} onClick={alCerrar}>
-            Configurar notificaciones
-          </Link>
-        </div>
-      </div>
+      <ContenidoInstalacion alCerrar={alCerrar} />
     </Modal>
+  );
+}
+
+function ContenidoInstalacion({ alCerrar }: { alCerrar: () => void }) {
+  const instalacion = useContext(ContextoInstalacionStock);
+  const [plataformaManual, setPlataformaManual] = useState<"iphone" | "android" | "todas" | null>(null);
+
+  async function instalar() {
+    if (instalacion?.disponible && await instalacion.instalar()) {
+      alCerrar();
+      return;
+    }
+
+    const esAppleMovil = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const esAndroid = /Android/.test(navigator.userAgent);
+    setPlataformaManual(esAppleMovil ? "iphone" : esAndroid ? "android" : "todas");
+  }
+
+  if (instalacion?.instalada) {
+    return <p role="status" className="text-sm text-zinc-600">Stock ya está instalado en este dispositivo.</p>;
+  }
+
+  if (plataformaManual && !instalacion?.disponible) {
+    return <InstruccionesInstalacionStock plataforma={plataformaManual === "todas" ? undefined : plataformaManual} />;
+  }
+
+  return (
+    <div className="space-y-4">
+      <p className="text-sm text-zinc-600">Agregá Stock a la pantalla de inicio de este dispositivo.</p>
+      <Boton onClick={instalar} cargando={instalacion?.instalando}>
+        Instalar
+      </Boton>
+    </div>
   );
 }

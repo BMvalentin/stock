@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { accionGestionarNotificaciones } from "@/acciones/notificaciones/accionGestionarNotificaciones";
 import { registrarServicioNotificaciones } from "@/lib/notificaciones/registrarServicioNotificaciones";
+import { prepararSuscripcionPush } from "@/lib/notificaciones/prepararSuscripcionPush";
+import { vincularSuscripcionPush } from "@/lib/notificaciones/vincularSuscripcionPush";
 
 type Dispositivo = {
   registro: ServiceWorkerRegistration;
@@ -11,19 +13,6 @@ type Dispositivo = {
 };
 
 const CLASE_BOTON = "inline-flex min-h-11 items-center justify-center rounded-md px-4 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50";
-
-function decodificarClave(clave: string) {
-  const base64 = clave.replace(/-/g, "+").replace(/_/g, "/").padEnd(88, "=");
-  return Uint8Array.from(atob(base64), (caracter) => caracter.charCodeAt(0));
-}
-
-function coincideClave(suscripcion: PushSubscription, clave: Uint8Array): boolean {
-  const actual = suscripcion.options.applicationServerKey;
-  if (!actual) return true;
-
-  const bytes = new Uint8Array(actual);
-  return bytes.length === clave.length && clave.every((byte, indice) => byte === bytes[indice]);
-}
 
 export function ControlesNotificaciones({ clavePublica }: { clavePublica?: string }) {
   const [dispositivo, setDispositivo] = useState<Dispositivo | null>(null);
@@ -47,10 +36,11 @@ export function ControlesNotificaciones({ clavePublica }: { clavePublica?: strin
         await registrarServicioNotificaciones();
         const registro = await navigator.serviceWorker.ready;
         const suscripcion = await registro.pushManager.getSubscription();
-        const resultado = suscripcion && coincideClave(suscripcion, decodificarClave(clavePublica))
+        const { vigente } = prepararSuscripcionPush(registro, suscripcion, clavePublica);
+        const resultado = vigente
           ? await accionGestionarNotificaciones({
               operacion: "consultar",
-              endpoint: suscripcion.endpoint,
+              endpoint: vigente.endpoint,
             })
           : null;
 
@@ -77,32 +67,18 @@ export function ControlesNotificaciones({ clavePublica }: { clavePublica?: strin
     setOcupado(true);
     setMensaje("");
 
-    let { suscripcion } = dispositivo;
-    const { registro } = dispositivo;
+    const { registro, suscripcion } = dispositivo;
 
     try {
       if (operacion === "activar") {
-        const clave = decodificarClave(clavePublica);
-        if (suscripcion && !coincideClave(suscripcion, clave)) {
-          await suscripcion.unsubscribe();
-          suscripcion = null;
-        }
+        const nuevaSuscripcion = await prepararSuscripcionPush(registro, suscripcion, clavePublica).activar();
+        setDispositivo({ registro, suscripcion: nuevaSuscripcion, activo: false });
 
-        suscripcion ??= await registro.pushManager.subscribe({
-          userVisibleOnly: true,
-          applicationServerKey: clave,
-        });
-        setDispositivo({ registro, suscripcion, activo: false });
-
-        const resultado = await accionGestionarNotificaciones({
-          operacion,
-          endpoint: suscripcion.endpoint,
-          claves: suscripcion.toJSON().keys,
-        });
+        const resultado = await vincularSuscripcionPush(nuevaSuscripcion);
         if (resultado.estado === "error") {
           setMensaje(resultado.mensaje);
         } else {
-          setDispositivo({ registro, suscripcion, activo: true });
+          setDispositivo({ registro, suscripcion: nuevaSuscripcion, activo: true });
           setMensaje("Notificaciones activadas en este dispositivo.");
         }
       } else if (suscripcion) {

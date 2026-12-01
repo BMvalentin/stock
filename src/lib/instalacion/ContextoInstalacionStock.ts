@@ -9,5 +9,6 @@ export const ContextoInstalacionStock = createContext<{
   disponible: boolean;
   instalada: boolean;
   instalando: boolean;
-  instalar: () => Promise<void>;
+  modoAplicacion: boolean;
+  instalar: () => Promise<boolean>;
 } | null>(null);

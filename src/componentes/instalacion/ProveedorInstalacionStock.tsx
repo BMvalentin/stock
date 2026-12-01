@@ -45,7 +45,7 @@ export function ProveedorInstalacionStock({ children }: { children: ReactNode })
   }, []);
 
   async function instalar() {
-    if (!solicitud || instalando) return;
+    if (!solicitud || instalando) return false;
 
     setInstalando(true);
     setSolicitud(null);
@@ -54,8 +54,9 @@ export function ProveedorInstalacionStock({ children }: { children: ReactNode })
       await solicitud.prompt();
       const { outcome } = await solicitud.userChoice;
       if (outcome === "accepted") setConfirmada(true);
+      return outcome === "accepted";
     } catch {
-      // Si el navegador no abre el diálogo, quedan disponibles los pasos manuales.
+      return false;
     } finally {
       setInstalando(false);
     }
@@ -66,6 +67,7 @@ export function ProveedorInstalacionStock({ children }: { children: ReactNode })
       disponible: solicitud !== null,
       instalada: confirmada || modoAplicacion,
       instalando,
+      modoAplicacion,
       instalar,
     }}>
       {children}
