@@ -123,7 +123,7 @@ export function BuscadorProductoPedido({
   return (
     <div className="space-y-3">
       <div className="flex items-end gap-2">
-        <div className="flex-1">
+        <div className="min-w-0 flex-1">
           <CampoTexto
             etiqueta="Buscar producto"
             value={termino}
@@ -167,7 +167,7 @@ export function BuscadorProductoPedido({
                       : producto.stockActual}
                   </p>
                 </div>
-                <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+                <div className="flex max-w-full flex-wrap items-center justify-end gap-2">
                   {producto.modalidades.map((modalidad) => {
                     const precio = precioReferencia(modalidad, metodoPagoId);
 

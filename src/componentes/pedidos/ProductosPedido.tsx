@@ -72,10 +72,10 @@ export function ProductosPedido({
                   {linea.presentacion}
                 </p>
               </div>,
-              <span key="precio" className="whitespace-nowrap">
+              <span key="precio">
                 {linea.precio}
               </span>,
-              <span key="cantidad" className="whitespace-nowrap">
+              <span key="cantidad">
                 {linea.cantidad}
               </span>,
               <span key="subtotal" className="font-medium text-zinc-900">

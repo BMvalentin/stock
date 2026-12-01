@@ -11,7 +11,7 @@ export function Tarjeta({
   return (
     <div
       className={cn(
-        "rounded-lg border border-zinc-200 bg-white",
+        "min-w-0 rounded-lg border border-zinc-200 bg-white",
         className,
       )}
     >

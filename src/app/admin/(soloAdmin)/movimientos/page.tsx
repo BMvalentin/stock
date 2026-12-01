@@ -125,7 +125,7 @@ export default async function PaginaMovimientos({
           filas={resultado.movimientos.map((movimiento) => ({
             id: movimiento.id,
             celdas: [
-              <span key="fecha" className="whitespace-nowrap text-xs text-zinc-500">
+              <span key="fecha" className="text-xs text-zinc-500">
                 {formatearFechaHora(movimiento.createdAt, configuracion.locale)}
               </span>,
               <span key="producto" className="text-sm text-zinc-800">

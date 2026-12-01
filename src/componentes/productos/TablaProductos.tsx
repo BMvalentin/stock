@@ -106,11 +106,11 @@ export function TablaProductos({
               <div key="producto" className="min-w-0">
                 <Link
                   href={`/admin/productos/${producto.id}`}
-                  className="truncate text-sm font-medium text-zinc-900 hover:underline"
+                  className="text-sm font-medium text-zinc-900 hover:underline"
                 >
                   {producto.nombre}
                 </Link>
-                <p className="truncate text-xs text-zinc-500">{producto.sku}</p>
+                <p className="text-xs text-zinc-500">{producto.sku}</p>
                 {producto.modalidades.length > 1 ? (
                   <Etiqueta tono="info">
                     {producto.modalidades.length} modalidades
@@ -127,7 +127,7 @@ export function TablaProductos({
                   producto.modalidades.map((modalidad) => (
                     <p
                       key={modalidad.modalidadId}
-                      className="whitespace-nowrap text-xs text-zinc-600"
+                      className="text-xs text-zinc-600"
                     >
                       <span className="text-zinc-400">
                         {modalidad.nombre}:

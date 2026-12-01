@@ -28,9 +28,9 @@ export function ListaMovimientosRecientes({
       {movimientos.map((movimiento) => (
         <li
           key={movimiento.id}
-          className="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0"
+          className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2.5 first:pt-0 last:pb-0"
         >
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1 basis-24">
             <p className="truncate text-sm font-medium text-zinc-900">
               {movimiento.producto}
             </p>
@@ -39,7 +39,7 @@ export function ListaMovimientosRecientes({
               {movimiento.usuario ? ` · ${movimiento.usuario}` : ""}
             </p>
           </div>
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex max-w-full flex-wrap items-center gap-2">
             <Etiqueta tono={TONOS_TIPO_MOVIMIENTO[movimiento.tipo]}>
               {ETIQUETAS_TIPO_MOVIMIENTO[movimiento.tipo]}
             </Etiqueta>

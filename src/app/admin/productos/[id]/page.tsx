@@ -297,7 +297,7 @@ export default async function PaginaDetalleProducto({
             filas={movimientos.map((movimiento) => ({
               id: movimiento.id,
               celdas: [
-                <span key="fecha" className="whitespace-nowrap text-xs text-zinc-500">
+                <span key="fecha" className="text-xs text-zinc-500">
                   {formatearFechaHora(movimiento.createdAt, locale)}
                 </span>,
                 <Etiqueta

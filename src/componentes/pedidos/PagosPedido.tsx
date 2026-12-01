@@ -43,7 +43,7 @@ export function PagosPedido({
             celdas: [
               <span
                 key="fecha"
-                className="whitespace-nowrap text-xs text-zinc-500"
+                className="text-xs text-zinc-500"
               >
                 {formatearFechaHora(pago.createdAt, locale)}
               </span>,

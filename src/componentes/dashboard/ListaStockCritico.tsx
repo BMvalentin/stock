@@ -34,9 +34,9 @@ export function ListaStockCritico({
           <li key={producto.id}>
             <Link
               href={`/admin/productos/${producto.id}`}
-              className="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0"
+              className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2.5 first:pt-0 last:pb-0"
             >
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1 basis-24">
                 <p className="truncate text-sm font-medium text-zinc-900">
                   {producto.nombre}
                 </p>
@@ -45,7 +45,7 @@ export function ListaStockCritico({
                   {producto.sku ? ` · ${producto.sku}` : ""}
                 </p>
               </div>
-              <div className="flex shrink-0 items-center gap-2">
+              <div className="flex max-w-full flex-wrap items-center gap-2">
                 <span className="text-xs text-zinc-500">
                   {producto.stockActual}/{producto.stockMinimo}
                 </span>

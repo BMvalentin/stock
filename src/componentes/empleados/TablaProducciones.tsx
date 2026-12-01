@@ -58,7 +58,7 @@ export function TablaProducciones({
         filas={producciones.map((produccion) => ({
           id: produccion.id,
           celdas: [
-            <span key="fecha" className="whitespace-nowrap text-sm text-zinc-700">
+            <span key="fecha" className="text-sm text-zinc-700">
               {formatearFechaCalendario(produccion.fecha, locale)}
             </span>,
             <div key="producto" className="flex items-center gap-2">

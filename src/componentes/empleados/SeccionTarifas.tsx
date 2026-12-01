@@ -107,10 +107,10 @@ export function SeccionTarifas({
               id: tarifa.id,
               celdas: [
                 <div key="producto" className="min-w-0">
-                  <p className="truncate text-sm font-medium text-zinc-900">
+                  <p className="text-sm font-medium text-zinc-900">
                     {tarifa.productoNombre}
                   </p>
-                  <p className="truncate text-xs text-zinc-500">
+                  <p className="text-xs text-zinc-500">
                     {tarifa.productoSku ?? "—"}
                   </p>
                 </div>,

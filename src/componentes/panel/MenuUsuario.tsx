@@ -57,7 +57,7 @@ export function MenuUsuario({
           />
           <div
             role="menu"
-            className="absolute right-0 z-20 mt-2 w-56 rounded-lg border border-zinc-200 bg-white p-1.5 shadow-lg"
+            className="absolute right-0 z-20 mt-2 w-56 max-w-[calc(100vw_-_2rem)] rounded-lg border border-zinc-200 bg-white p-1.5 shadow-lg"
           >
             <div className="px-3 py-2">
               <p className="truncate text-sm font-medium text-zinc-900">

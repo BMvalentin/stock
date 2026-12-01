@@ -13,17 +13,20 @@ export function GraficoVentas({
 }) {
   const maximo = Math.max(...datos.map((dato) => dato.total), 1);
   const hayVentas = datos.some((dato) => dato.total > 0);
+  const etiquetas = datos.length <= 7
+    ? datos
+    : Array.from({ length: 7 }, (_, indice) => datos[Math.round(indice * (datos.length - 1) / 6)]);
 
   return (
     <div className="space-y-3">
-      <div className="flex h-40 items-end gap-1">
+      <div className={cn("flex h-40 items-end", datos.length > 31 ? "gap-px" : "gap-1")}>
         {datos.map((dato) => {
           const altura = (dato.total / maximo) * 100;
 
           return (
             <div
               key={dato.fecha}
-              className="flex h-full flex-1 items-end"
+              className="flex h-full min-w-0 flex-1 items-end"
               title={`${dato.etiqueta}: ${formatearMoneda(dato.total, moneda, locale)}`}
             >
               <div
@@ -38,20 +41,11 @@ export function GraficoVentas({
         })}
       </div>
 
-      <div className="flex gap-1">
-        {datos.map((dato, indice) => (
-          <div key={dato.fecha} className="flex-1 text-center">
-            <span
-              className={cn(
-                "text-[10px] text-zinc-400",
-                indice % 2 === 1 ? "hidden sm:inline" : "inline",
-              )}
-            >
-              {dato.etiqueta}
-            </span>
-          </div>
-        ))}
-      </div>
+      {etiquetas.length > 0 && (
+        <div className="flex justify-between gap-1 text-[10px] text-zinc-600">
+          {etiquetas.map((dato) => <span key={dato.fecha}>{dato.etiqueta}</span>)}
+        </div>
+      )}
 
       {!hayVentas ? (
         <p className="text-center text-xs text-zinc-400">

@@ -46,13 +46,13 @@ export function TablaPedidos({
             #{pedido.numero}
           </Link>,
           <div key="cliente" className="min-w-0">
-            <p className="truncate text-sm text-zinc-800">{pedido.cliente}</p>
-            <p className="truncate text-xs text-zinc-500">{pedido.telefono}</p>
+            <p className="text-sm text-zinc-800">{pedido.cliente}</p>
+            <p className="text-xs text-zinc-500">{pedido.telefono}</p>
           </div>,
-          <span key="localidad" className="truncate text-xs text-zinc-600">
+          <span key="localidad" className="text-xs text-zinc-600">
             {pedido.localidad ?? "—"}
           </span>,
-          <span key="fecha" className="whitespace-nowrap text-xs text-zinc-500">
+          <span key="fecha" className="text-xs text-zinc-500">
             {formatearFechaHora(pedido.createdAt, locale)}
           </span>,
           <span key="entrega" className="text-xs text-zinc-600">

@@ -59,11 +59,11 @@ export function TablaStock({
             <div key="producto" className="min-w-0">
               <Link
                 href={`/admin/productos/${producto.id}`}
-                className="truncate text-sm font-medium text-zinc-900 hover:underline"
+                className="text-sm font-medium text-zinc-900 hover:underline"
               >
                 {producto.nombre}
               </Link>
-              <p className="truncate text-xs text-zinc-500">{producto.sku}</p>
+              <p className="text-xs text-zinc-500">{producto.sku}</p>
             </div>,
             <span key="categoria" className="text-sm text-zinc-600">
               {producto.categoria}
@@ -84,7 +84,7 @@ export function TablaStock({
             <Etiqueta key="estado" tono={TONOS_ESTADO_STOCK[estado]}>
               {ETIQUETAS_ESTADO_STOCK[estado]}
             </Etiqueta>,
-            <span key="fecha" className="whitespace-nowrap text-xs text-zinc-500">
+            <span key="fecha" className="text-xs text-zinc-500">
               {formatearFechaHora(producto.actualizado, locale)}
             </span>,
             <div key="acciones" className="flex justify-end">

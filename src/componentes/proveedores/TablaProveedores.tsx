@@ -81,11 +81,11 @@ export function TablaProveedores({
             id: proveedor.id,
             celdas: [
               <div key="nombre" className="min-w-0">
-                <p className="truncate text-sm font-medium text-zinc-900">
+                <p className="text-sm font-medium text-zinc-900">
                   {proveedor.nombre}
                 </p>
                 {proveedor.empresa ? (
-                  <p className="truncate text-xs text-zinc-500">
+                  <p className="text-xs text-zinc-500">
                     {proveedor.empresa}
                   </p>
                 ) : null}
@@ -93,7 +93,7 @@ export function TablaProveedores({
               <div key="contacto" className="min-w-0 text-xs text-zinc-600">
                 {proveedor.telefono ? <p>{proveedor.telefono}</p> : null}
                 {proveedor.email ? (
-                  <p className="truncate">{proveedor.email}</p>
+                  <p>{proveedor.email}</p>
                 ) : null}
                 {!proveedor.telefono && !proveedor.email ? (
                   <span className="text-zinc-400">Sin datos</span>
@@ -103,7 +103,7 @@ export function TablaProveedores({
                 ? [
                     <span
                       key="cuit"
-                      className="whitespace-nowrap text-xs text-zinc-600"
+                      className="text-xs text-zinc-600"
                     >
                       {formatearCuit(proveedor.cuit) || (
                         <span className="text-zinc-400">—</span>
@@ -114,7 +114,7 @@ export function TablaProveedores({
                         <>
                           {proveedor.cuentaPrincipal.banco ||
                           proveedor.cuentaPrincipal.alias ? (
-                            <p className="truncate">
+                            <p>
                               {[
                                 proveedor.cuentaPrincipal.banco,
                                 proveedor.cuentaPrincipal.alias,
@@ -125,7 +125,7 @@ export function TablaProveedores({
                           ) : null}
                           {proveedor.cuentaPrincipal.cbuEnmascarado ||
                           proveedor.cuentaPrincipal.cvuEnmascarado ? (
-                            <p className="truncate text-zinc-400">
+                            <p className="text-zinc-400">
                               {proveedor.cuentaPrincipal.cbuEnmascarado ??
                                 proveedor.cuentaPrincipal.cvuEnmascarado}
                             </p>

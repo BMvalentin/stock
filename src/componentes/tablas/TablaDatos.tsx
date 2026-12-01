@@ -27,16 +27,18 @@ export function TablaDatos({
   filas: FilaTabla[];
 }) {
   return (
-    <div className="overflow-x-auto rounded-lg border border-zinc-200 bg-white">
-      <table className="w-full min-w-[40rem] border-collapse text-sm">
-        <thead>
-          <tr className="border-b border-zinc-200 bg-zinc-50/60">
+    <div className="tabla-datos w-full min-w-0 rounded-lg border border-zinc-200 bg-white">
+      <table role="table" className="w-full border-collapse text-sm">
+        <thead role="rowgroup">
+          <tr role="row" className="border-b border-zinc-200 bg-zinc-50/60">
             {columnas.map((columna, indice) => (
               <th
                 key={indice}
+                role="columnheader"
                 scope="col"
+                aria-label={columna.encabezado ? undefined : "Acciones"}
                 className={cn(
-                  "px-4 py-3 text-xs font-medium uppercase tracking-wide text-zinc-500",
+                  "px-3 py-3 text-xs font-medium uppercase tracking-wide text-zinc-500",
                   ALINEACION[columna.alineacion ?? "izq"],
                   columna.className,
                 )}
@@ -46,10 +48,11 @@ export function TablaDatos({
             ))}
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {filas.map((fila) => (
             <tr
               key={fila.id}
+              role="row"
               className={cn(
                 "border-b border-zinc-100 transition-colors last:border-0 hover:bg-zinc-50/60",
                 fila.className,
@@ -58,12 +61,19 @@ export function TablaDatos({
               {fila.celdas.map((celda, indice) => (
                 <td
                   key={indice}
+                  role="cell"
+                  data-sin-etiqueta={columnas[indice]?.encabezado ? undefined : true}
                   className={cn(
-                    "px-4 py-3 align-middle text-zinc-700",
+                    "align-middle text-zinc-700",
                     ALINEACION[columnas[indice]?.alineacion ?? "izq"],
                   )}
                 >
-                  {celda}
+                  {columnas[indice]?.encabezado && (
+                    <span aria-hidden="true" className="etiqueta-celda text-xs font-medium leading-5 text-zinc-600">
+                      {columnas[indice].encabezado}
+                    </span>
+                  )}
+                  <div className="min-w-0">{celda}</div>
                 </td>
               ))}
             </tr>

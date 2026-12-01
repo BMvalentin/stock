@@ -15,7 +15,7 @@ export function BarraFiltros({
     <form
       action={baseHref}
       method="get"
-      className="flex flex-wrap items-center gap-2"
+      className="flex min-w-0 flex-wrap items-center gap-2 [&>*]:max-w-full"
     >
       {children}
       <Boton type="submit" variante="secundario" tamano="sm">

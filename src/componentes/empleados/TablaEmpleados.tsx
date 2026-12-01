@@ -87,7 +87,7 @@ export function TablaEmpleados({
             id: empleado.id,
             celdas: [
               <div key="empleado" className="min-w-0">
-                <p className="truncate text-sm font-medium text-zinc-900">
+                <p className="text-sm font-medium text-zinc-900">
                   {empleado.nombre ?? "Sin nombre"}
                   {esUnoMismo ? (
                     <span className="ml-2 text-xs font-normal text-zinc-400">
@@ -95,7 +95,7 @@ export function TablaEmpleados({
                     </span>
                   ) : null}
                 </p>
-                <p className="truncate text-xs text-zinc-500">
+                <p className="text-xs text-zinc-500">
                   {empleado.email}
                 </p>
               </div>,
@@ -110,7 +110,7 @@ export function TablaEmpleados({
                   ? ETIQUETAS_TIPO_REMUNERACION[empleado.tipoRemuneracion]
                   : "Sin configurar"}
               </span>,
-              <span key="alta" className="whitespace-nowrap text-xs text-zinc-500">
+              <span key="alta" className="text-xs text-zinc-500">
                 {formatearFecha(empleado.createdAt, locale)}
               </span>,
               <Etiqueta

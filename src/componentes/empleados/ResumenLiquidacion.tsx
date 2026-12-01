@@ -44,7 +44,7 @@ export function ResumenLiquidacion({
             filas={detalle.lineas.map((linea) => ({
               id: linea.asistenciaId,
               celdas: [
-                <span key="fecha" className="whitespace-nowrap text-sm text-zinc-700">
+                <span key="fecha" className="text-sm text-zinc-700">
                   {formatearFechaCalendario(linea.fecha, locale)}
                 </span>,
                 <span key="entrada" className="text-sm text-zinc-700">

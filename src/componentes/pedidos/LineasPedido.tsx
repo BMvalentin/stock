@@ -86,8 +86,8 @@ export function LineasPedido({
               </Boton>
             </div>
 
-            <div className="mt-3 flex items-end justify-between gap-4">
-              <label className="flex items-center gap-2 text-sm text-zinc-600">
+            <div className="mt-3 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+              <label className="flex min-w-0 max-w-full items-center gap-2 text-sm text-zinc-600">
                 <span>Cantidad</span>
                 <input
                   type="number"
@@ -97,7 +97,7 @@ export function LineasPedido({
                   onChange={(evento) =>
                     onCambiarCantidad(linea.id, Number(evento.target.value))
                   }
-                  className="h-9 w-28 rounded-md border border-zinc-300 bg-white px-3 text-sm text-zinc-900 outline-none focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10"
+                  className="h-9 w-24 min-w-0 rounded-md border border-zinc-300 bg-white px-3 text-sm text-zinc-900 outline-none focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10 sm:w-28"
                   aria-label={`Cantidad de ${linea.nombre}`}
                 />
                 <span className="text-zinc-500">
@@ -105,7 +105,7 @@ export function LineasPedido({
                 </span>
               </label>
 
-              <div className="text-right">
+              <div className="ml-auto min-w-0 text-right">
                 <p className="text-xs uppercase tracking-wide text-zinc-400">
                   Subtotal
                 </p>

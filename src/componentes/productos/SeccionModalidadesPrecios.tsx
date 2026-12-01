@@ -229,7 +229,7 @@ export function SeccionModalidadesPrecios({
             className="space-y-4 rounded-lg border border-zinc-200 p-4"
           >
             <div className="flex flex-wrap items-end gap-3">
-              <label className="flex-1 space-y-1.5">
+              <label className="min-w-0 flex-1 basis-36 space-y-1.5">
                 <span className="block text-sm font-medium text-zinc-700">
                   Nombre de la modalidad
                 </span>
@@ -245,7 +245,7 @@ export function SeccionModalidadesPrecios({
                 />
               </label>
 
-              <label className="space-y-1.5">
+              <label className="min-w-0 max-w-full space-y-1.5">
                 <span className="block text-sm font-medium text-zinc-700">
                   Unidad de venta
                 </span>
@@ -340,9 +340,9 @@ export function SeccionModalidadesPrecios({
                 {modalidad.reglas.map((regla) => (
                   <div
                     key={regla.clave}
-                    className="grid grid-cols-2 items-end gap-2 rounded-md border border-zinc-100 p-2 sm:grid-cols-12"
+                    className="grid grid-cols-2 items-end gap-2 rounded-md border border-zinc-100 p-2 md:grid-cols-12"
                   >
-                    <label className="space-y-1 sm:col-span-2">
+                    <label className="min-w-0 space-y-1 md:col-span-2">
                       <span className="block text-xs text-zinc-500">Desde</span>
                       <input
                         type="number"
@@ -358,7 +358,7 @@ export function SeccionModalidadesPrecios({
                       />
                     </label>
 
-                    <label className="space-y-1 sm:col-span-2">
+                    <label className="min-w-0 space-y-1 md:col-span-2">
                       <span className="block text-xs text-zinc-500">Hasta</span>
                       <input
                         type="number"
@@ -381,7 +381,7 @@ export function SeccionModalidadesPrecios({
                       />
                     </label>
 
-                    <label className="space-y-1 sm:col-span-3">
+                    <label className="min-w-0 space-y-1 md:col-span-3">
                       <span className="block text-xs text-zinc-500">Tipo</span>
                       <select
                         value={regla.tipoPrecio}
@@ -398,7 +398,7 @@ export function SeccionModalidadesPrecios({
                       </select>
                     </label>
 
-                    <label className="space-y-1 sm:col-span-3">
+                    <label className="min-w-0 space-y-1 md:col-span-3">
                       <span className="block text-xs text-zinc-500">
                         Método de pago
                       </span>
@@ -419,7 +419,7 @@ export function SeccionModalidadesPrecios({
                       </select>
                     </label>
 
-                    <label className="space-y-1 sm:col-span-2">
+                    <label className="min-w-0 space-y-1 md:col-span-2">
                       <span className="block text-xs text-zinc-500">Precio</span>
                       <input
                         type="number"
@@ -435,7 +435,7 @@ export function SeccionModalidadesPrecios({
                       />
                     </label>
 
-                    <div className="flex justify-end sm:col-span-12">
+                    <div className="flex justify-end md:col-span-12">
                       <Boton
                         variante="fantasma"
                         tamano="sm"

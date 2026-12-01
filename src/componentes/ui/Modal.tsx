@@ -65,7 +65,7 @@ export function Modal({
     >
       <div>
         <div className="flex items-start justify-between gap-4 border-b border-zinc-100 px-5 py-4">
-          <div className="space-y-0.5">
+          <div className="min-w-0 space-y-0.5">
             <h2 id={`${id}-titulo`} className="text-base font-semibold text-zinc-900">{titulo}</h2>
             {descripcion ? (
               <p id={`${id}-descripcion`} className="text-sm text-zinc-500">{descripcion}</p>
@@ -75,12 +75,12 @@ export function Modal({
             type="button"
             onClick={alCerrar}
             aria-label="Cerrar"
-            className="-my-2 -mr-2 grid size-9 place-items-center rounded-md text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-700"
+            className="-my-2 -mr-2 grid size-9 shrink-0 place-items-center rounded-md text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-700"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
-        <div className="px-5 py-4">{children}</div>
+        <div className="min-w-0 px-4 py-4 sm:px-5">{children}</div>
       </div>
     </dialog>
   );

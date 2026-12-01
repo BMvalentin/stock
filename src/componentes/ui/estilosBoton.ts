@@ -22,7 +22,7 @@ export function estilosBoton(
   className?: string,
 ): string {
   return cn(
-    "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900/20 disabled:pointer-events-none disabled:opacity-60",
+    "inline-flex min-w-0 max-w-full items-center justify-center rounded-md text-center font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900/20 disabled:pointer-events-none disabled:opacity-60 [&>svg]:shrink-0",
     VARIANTES[variante],
     TAMANOS[tamano],
     className,

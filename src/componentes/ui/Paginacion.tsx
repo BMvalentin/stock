@@ -63,7 +63,7 @@ export function Paginacion({
   const deshabilitado = "pointer-events-none opacity-40";
 
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
       <div className="flex flex-wrap items-center gap-3">
         <p className="text-xs text-zinc-500">
           {desde}–{hasta} de {totalRegistros}
@@ -71,7 +71,7 @@ export function Paginacion({
         <SelectorTamanoPagina porPagina={porPagina} />
       </div>
 
-      <div className="flex items-center gap-1">
+      <div className="flex min-w-0 flex-wrap items-center gap-1">
         <Link
           href={construirHref(1)}
           aria-label="Primera página"

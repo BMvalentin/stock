@@ -5,6 +5,7 @@ import {
   useRef,
   useState,
   useTransition,
+  type CSSProperties,
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
@@ -30,8 +31,9 @@ export type ItemAccion = {
 // para que no lo recorten los contenedores con scroll (tablas).
 export function MenuAcciones({ items }: { items: ItemAccion[] }) {
   const botonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   const [abierto, setAbierto] = useState(false);
-  const [coords, setCoords] = useState({ top: 0, left: 0 });
+  const [posicion, setPosicion] = useState<CSSProperties>({});
   const [pendiente, setPendiente] = useState<ItemAccion | null>(null);
   const [enviando, iniciarTransicion] = useTransition();
 
@@ -44,7 +46,23 @@ export function MenuAcciones({ items }: { items: ItemAccion[] }) {
     const rect = botonRef.current?.getBoundingClientRect();
     if (!rect) return;
 
-    setCoords({ top: rect.bottom + 4, left: rect.right });
+    const margen = 8;
+    const separacion = 4;
+    const anchoVentana = document.documentElement.clientWidth;
+    const altoVentana = window.innerHeight;
+    const ancho = Math.min(176, anchoVentana - margen * 2);
+    const arriba = rect.top - margen - separacion;
+    const abajo = altoVentana - rect.bottom - margen - separacion;
+    const abreArriba = abajo < items.length * 36 + 8 && arriba > abajo;
+
+    setPosicion({
+      width: ancho,
+      left: Math.min(Math.max(margen, rect.right - ancho), anchoVentana - ancho - margen),
+      maxHeight: Math.max(0, abreArriba ? arriba : abajo),
+      ...(abreArriba
+        ? { bottom: altoVentana - rect.top + separacion }
+        : { top: rect.bottom + separacion }),
+    });
     setAbierto(true);
   }
 
@@ -61,7 +79,8 @@ export function MenuAcciones({ items }: { items: ItemAccion[] }) {
   useEffect(() => {
     if (!abierto) return;
 
-    function cerrar() {
+    function cerrar(evento: Event) {
+      if (evento.target instanceof Node && menuRef.current?.contains(evento.target)) return;
       setAbierto(false);
     }
 
@@ -97,9 +116,10 @@ export function MenuAcciones({ items }: { items: ItemAccion[] }) {
                 onClick={() => setAbierto(false)}
               />
               <div
+                ref={menuRef}
                 role="menu"
-                style={{ top: coords.top, left: coords.left }}
-                className="fixed z-50 w-44 -translate-x-full rounded-lg border border-zinc-200 bg-white p-1 shadow-lg"
+                style={posicion}
+                className="fixed z-50 overflow-y-auto overscroll-contain rounded-lg border border-zinc-200 bg-white p-1 shadow-lg"
               >
                 {items.map((item, indice) => {
                   const contenido = (
@@ -111,7 +131,7 @@ export function MenuAcciones({ items }: { items: ItemAccion[] }) {
                     </>
                   );
                   const clases = cn(
-                    "flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-sm transition-colors",
+                    "flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-sm transition-colors",
                     item.peligro
                       ? "text-red-600 hover:bg-red-50"
                       : "text-zinc-700 hover:bg-zinc-100",

@@ -19,7 +19,7 @@ export function SelectFiltro({
       name={nombre}
       defaultValue={valorInicial ?? ""}
       onChange={(evento) => evento.currentTarget.form?.requestSubmit()}
-      className="h-9 rounded-md border border-zinc-300 bg-white px-3 text-sm text-zinc-900 outline-none transition-colors focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10"
+      className="h-9 min-w-0 max-w-full rounded-md border border-zinc-300 bg-white px-3 text-sm text-zinc-900 outline-none transition-colors focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10"
     >
       <option value="">{marcador}</option>
       {opciones.map((opcion) => (

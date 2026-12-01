@@ -20,14 +20,14 @@ export function EncabezadoPanel({
         type="button"
         onClick={alAbrirMenu}
         aria-label="Abrir menú"
-        className="rounded-md p-1.5 text-zinc-600 transition-colors hover:bg-zinc-100 lg:hidden"
+        className="shrink-0 rounded-md p-1.5 text-zinc-600 transition-colors hover:bg-zinc-100 lg:hidden"
       >
         <Menu className="h-5 w-5" strokeWidth={1.75} />
       </button>
 
       <MigasDePan />
 
-      <div className="ml-auto">
+      <div className="ml-auto shrink-0">
         <MenuUsuario nombre={nombre} email={email} rol={rol} />
       </div>
     </header>

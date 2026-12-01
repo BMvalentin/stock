@@ -70,7 +70,7 @@ export function TablaLiquidaciones({
         filas={liquidaciones.map((liquidacion) => ({
           id: liquidacion.id,
           celdas: [
-            <span key="periodo" className="whitespace-nowrap text-sm text-zinc-700">
+            <span key="periodo" className="text-sm text-zinc-700">
               {formatearFechaCalendario(liquidacion.desde, locale)} —{" "}
               {formatearFechaCalendario(liquidacion.hasta, locale)}
             </span>,

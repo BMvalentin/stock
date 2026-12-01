@@ -76,11 +76,11 @@ export function TablaCategorias({
             id: categoria.id,
             celdas: [
               <div key="nombre" className="min-w-0">
-                <p className="truncate text-sm font-medium text-zinc-900">
+                <p className="text-sm font-medium text-zinc-900">
                   {categoria.nombre}
                 </p>
                 {categoria.descripcion ? (
-                  <p className="truncate text-xs text-zinc-500">
+                  <p className="text-xs text-zinc-500">
                     {categoria.descripcion}
                   </p>
                 ) : null}

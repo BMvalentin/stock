@@ -115,7 +115,7 @@ export default async function PaginaAuditoria({
           filas={resultado.registros.map((registro) => ({
             id: registro.id,
             celdas: [
-              <span key="fecha" className="whitespace-nowrap text-xs text-zinc-500">
+              <span key="fecha" className="text-xs text-zinc-500">
                 {formatearFechaHora(registro.createdAt, configuracion.locale)}
               </span>,
               <span key="usuario" className="text-sm text-zinc-700">
@@ -127,7 +127,7 @@ export default async function PaginaAuditoria({
               <div key="entidad" className="min-w-0">
                 <p className="text-sm text-zinc-700">{registro.entidad}</p>
                 {registro.entidadId ? (
-                  <p className="truncate text-xs text-zinc-400">
+                  <p className="text-xs text-zinc-400">
                     {registro.entidadId}
                   </p>
                 ) : null}
@@ -142,7 +142,7 @@ export default async function PaginaAuditoria({
                 <summary className="cursor-pointer text-zinc-500 hover:text-zinc-900">
                   Ver datos
                 </summary>
-                <pre className="mt-2 max-w-xs overflow-x-auto rounded-md bg-zinc-50 p-2 text-[11px] text-zinc-600">
+                <pre className="mt-2 max-w-full rounded-md bg-zinc-50 p-2 font-mono text-[11px] whitespace-pre-wrap wrap-anywhere text-zinc-600">
                   {JSON.stringify(registro.datos ?? {}, null, 2)}
                 </pre>
               </details>,

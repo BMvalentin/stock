@@ -220,7 +220,7 @@ function ContenidoEscaner({
 
       {permitirManual && mostrarManual ? (
         <div className="flex items-end gap-2">
-          <div className="flex-1">
+          <div className="min-w-0 flex-1">
             <CampoTexto
               etiqueta="Código"
               value={codigoManual}

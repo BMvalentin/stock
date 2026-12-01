@@ -26,7 +26,7 @@ export function DialogoConfirmacion({
     <Modal abierto={abierto} alCerrar={alCerrar} titulo={titulo} ancho="sm">
       <div className="space-y-4">
         <p className="text-sm text-zinc-600">{descripcion}</p>
-        <div className="flex justify-end gap-2">
+        <div className="flex flex-wrap justify-end gap-2">
           <Boton variante="secundario" onClick={alCerrar} disabled={cargando}>
             Cancelar
           </Boton>

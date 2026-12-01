@@ -19,7 +19,7 @@ export function EnvoltorioPanel({
   const [menuAbierto, setMenuAbierto] = useState(false);
 
   return (
-    <div className="min-h-screen bg-zinc-50">
+    <div className="min-h-screen min-w-0 bg-zinc-50">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-zinc-200 lg:block">
         <BarraLateral rol={rol} />
       </aside>
@@ -32,7 +32,7 @@ export function EnvoltorioPanel({
             className="absolute inset-0 bg-zinc-900/40"
             onClick={() => setMenuAbierto(false)}
           />
-          <div className="absolute inset-y-0 left-0 w-64 border-r border-zinc-200 shadow-xl">
+          <div className="absolute inset-y-0 left-0 w-64 max-w-[calc(100%_-_3rem)] border-r border-zinc-200 shadow-xl">
             <BarraLateral rol={rol} alNavegar={() => setMenuAbierto(false)} />
           </div>
         </div>
@@ -45,7 +45,7 @@ export function EnvoltorioPanel({
           rol={rol}
           alAbrirMenu={() => setMenuAbierto(true)}
         />
-        <main className="mx-auto w-full max-w-7xl p-4 sm:p-6 lg:p-8">
+        <main className="mx-auto w-full min-w-0 max-w-7xl p-4 sm:p-6 lg:p-8">
           {children}
         </main>
       </div>

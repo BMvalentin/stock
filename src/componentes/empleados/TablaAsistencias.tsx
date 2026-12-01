@@ -73,14 +73,14 @@ export function TablaAsistencias({
             celdas: [
               <span
                 key="fecha"
-                className="whitespace-nowrap text-sm text-zinc-700"
+                className="text-sm text-zinc-700"
               >
                 {formatearFechaCalendario(asistencia.fecha, locale)}
               </span>,
-              <span key="tramo1" className="whitespace-nowrap text-sm text-zinc-700">
+              <span key="tramo1" className="text-sm text-zinc-700">
                 {tramo(asistencia.horaEntrada, asistencia.horaSalida)}
               </span>,
-              <span key="tramo2" className="whitespace-nowrap text-sm text-zinc-700">
+              <span key="tramo2" className="text-sm text-zinc-700">
                 {tramo(asistencia.horaEntradaTramo2, asistencia.horaSalidaTramo2)}
               </span>,
               <span key="retraso" className="text-sm text-zinc-700">
