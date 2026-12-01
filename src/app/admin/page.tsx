@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Plus, Sprout } from "lucide-react";
+import { Plus } from "lucide-react";
 import { requerirAdmin } from "@/lib/seguridad/requerirAdmin";
 import { obtenerConfiguracionGeneral } from "@/servicios/configuracion/obtenerConfiguracionGeneral";
 import { obtenerResumenDashboard } from "@/servicios/dashboard/obtenerResumenDashboard";
@@ -13,6 +13,7 @@ import { ListaPedidosRecientes } from "@/componentes/dashboard/ListaPedidosRecie
 import { ListaMovimientosRecientes } from "@/componentes/dashboard/ListaMovimientosRecientes";
 import { ResumenOperativo } from "@/componentes/dashboard/ResumenOperativo";
 import { SeccionInicioAdmin } from "@/componentes/dashboard/SeccionInicioAdmin";
+import { SimboloComercio } from "@/componentes/ui/SimboloComercio";
 
 export const metadata = { title: "Inicio de administración" };
 
@@ -35,9 +36,7 @@ export default async function PaginaInicioAdmin() {
     <div className="space-y-5 font-sans [--barra-ventas:#396345]">
       <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 py-2 sm:py-3">
         <div className="flex min-w-0 flex-1 basis-56 items-center gap-3 sm:gap-4">
-          <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#e6eee4] text-[#284832]">
-            <Sprout aria-hidden="true" className="size-6" strokeWidth={1.75} />
-          </span>
+          <SimboloComercio />
           <div className="min-w-0">
             <h1 className="font-semibold tracking-tight text-zinc-950 [overflow-wrap:anywhere] text-2xl sm:text-[2rem]">
               {nombreComercio}

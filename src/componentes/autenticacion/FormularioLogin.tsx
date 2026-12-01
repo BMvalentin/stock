@@ -6,29 +6,21 @@ export function FormularioLogin({
   googleHabilitado: boolean;
 }) {
   return (
-    <div className="w-full max-w-sm space-y-6">
+    <div className="grid gap-2.5">
       <a
         href="/auth/login"
-        className="block w-full rounded-md bg-zinc-900 px-4 py-2 text-center text-sm font-medium text-white transition-colors hover:bg-zinc-800"
+        className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#284832] px-4 py-2 text-center text-sm font-medium text-white hover:bg-[#1f3928] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#284832]"
       >
-        Ingresar
+        Iniciar sesión
       </a>
 
       {googleHabilitado ? (
-        <>
-          <div className="flex items-center gap-3 text-xs text-zinc-400">
-            <span className="h-px flex-1 bg-zinc-200" />
-            o
-            <span className="h-px flex-1 bg-zinc-200" />
-          </div>
-
-          <a
-            href="/auth/login?connection=google-oauth2"
-            className="block w-full rounded-md border border-zinc-300 px-4 py-2 text-center text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
-          >
-            Continuar con Google
-          </a>
-        </>
+        <a
+          href="/auth/login?connection=google-oauth2"
+          className="inline-flex min-h-11 items-center justify-center rounded-lg border border-zinc-300 bg-white px-4 py-2 text-center text-sm font-medium text-zinc-700 hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#284832]"
+        >
+          Continuar con Google
+        </a>
       ) : null}
     </div>
   );
