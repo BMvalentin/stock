@@ -12,7 +12,7 @@ async function mostrarNotificacion(evento) {
   }
 
   await self.registration.showNotification(
-    typeof contenido?.titulo === "string" ? contenido.titulo : "Gestión de Stock",
+    typeof contenido?.titulo === "string" ? contenido.titulo : "Forrajeria Mendez",
     {
       body: typeof contenido?.mensaje === "string" ? contenido.mensaje : "Tenés un nuevo aviso.",
       icon: "/iconos/stock-192.png",

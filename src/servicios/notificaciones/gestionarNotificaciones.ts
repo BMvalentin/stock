@@ -43,7 +43,7 @@ async function enviarPrueba(
     await sendNotification(
       { endpoint, keys: { p256dh, auth } },
       JSON.stringify({
-        titulo: "Gestión de Stock",
+        titulo: "Forrajeria Mendez",
         mensaje: "¡Las notificaciones funcionan en este dispositivo!",
       }),
       { vapidDetails, TTL: 60, timeout: 8_000 },
