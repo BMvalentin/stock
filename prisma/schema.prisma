@@ -594,6 +594,10 @@ model ConfiguracionGeneral {
   nombreComercio String
   moneda         String   @default("ARS")
   locale         String   @default("es-AR")
+  logo           Bytes?   @db.MediumBlob
+  logoVersion    String?  @db.Char(64)
+  favicon        Bytes?   @db.MediumBlob
+  faviconVersion String?  @db.Char(64)
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 }

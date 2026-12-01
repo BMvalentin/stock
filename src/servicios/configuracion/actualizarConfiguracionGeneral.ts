@@ -2,11 +2,14 @@ import { prisma } from "@/lib/prisma/cliente";
 import { registrarAuditoria } from "@/servicios/auditoria/registrarAuditoria";
 import { ACCIONES_AUDITORIA } from "@/constantes/accionesAuditoria";
 import { obtenerConfiguracionGeneral } from "@/servicios/configuracion/obtenerConfiguracionGeneral";
+import type { ImagenMarcaProcesada } from "@/servicios/configuracion/procesarImagenMarca";
 
 export type DatosConfiguracionGeneral = {
   nombreComercio: string;
   moneda: string;
   locale: string;
+  logo: ImagenMarcaProcesada | null | undefined;
+  favicon: ImagenMarcaProcesada | null | undefined;
 };
 
 export async function actualizarConfiguracionGeneral(
@@ -14,14 +17,19 @@ export async function actualizarConfiguracionGeneral(
   usuarioId: string,
 ): Promise<void> {
   const configuracion = await obtenerConfiguracionGeneral();
+  const { logo, favicon, ...datosGenerales } = datos;
 
   await prisma.$transaction(async (tx) => {
     await tx.configuracionGeneral.update({
       where: { id: configuracion.id },
+      select: { id: true },
       data: {
-        nombreComercio: datos.nombreComercio,
-        moneda: datos.moneda,
-        locale: datos.locale,
+        ...datosGenerales,
+        ...(logo !== undefined && { logo: logo?.contenido ?? null, logoVersion: logo?.version ?? null }),
+        ...(favicon !== undefined && {
+          favicon: favicon?.contenido ?? null,
+          faviconVersion: favicon?.version ?? null,
+        }),
       },
     });
 
@@ -31,7 +39,11 @@ export async function actualizarConfiguracionGeneral(
         accion: ACCIONES_AUDITORIA.CONFIGURACION_ACTUALIZADA,
         entidad: "ConfiguracionGeneral",
         entidadId: configuracion.id,
-        datos,
+        datos: {
+          ...datosGenerales,
+          ...(logo !== undefined && { logoVersion: logo?.version ?? null }),
+          ...(favicon !== undefined && { faviconVersion: favicon?.version ?? null }),
+        },
       },
       tx,
     );

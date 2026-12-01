@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { requerirAdmin } from "@/lib/seguridad/requerirAdmin";
 import { obtenerConfiguracionGeneral } from "@/servicios/configuracion/obtenerConfiguracionGeneral";
+import { obtenerMarcaComercio } from "@/servicios/configuracion/obtenerMarcaComercio";
 import { obtenerConfiguracionEnvio } from "@/servicios/configuracion/obtenerConfiguracionEnvio";
 import { listarMetodosPago } from "@/servicios/configuracion/listarMetodosPago";
 import { EncabezadoPagina } from "@/componentes/ui/EncabezadoPagina";
@@ -14,24 +15,25 @@ export const metadata = { title: "Configuración" };
 export default async function PaginaConfiguracion() {
   await requerirAdmin();
 
-  const [general, envio, metodos] = await Promise.all([
+  const [general, envio, metodos, marca] = await Promise.all([
     obtenerConfiguracionGeneral(),
     obtenerConfiguracionEnvio(),
     listarMetodosPago(),
+    obtenerMarcaComercio(),
   ]);
 
   return (
     <div className="space-y-6">
       <EncabezadoPagina
         titulo="Configuración"
-        descripcion="Datos del comercio, métodos de pago y reglas de envío. Todo se guarda en la base de datos."
       />
 
       <SeccionFormulario
-        titulo="General y negocio"
-        descripcion="Nombre del comercio, moneda y formato regional."
+        titulo="Comercio"
+        descripcion="Personalizá el nombre, el logo y el favicon que se muestran en el sitio."
       >
         <FormularioGeneral
+          marca={marca}
           configuracion={{
             nombreComercio: general.nombreComercio,
             moneda: general.moneda,

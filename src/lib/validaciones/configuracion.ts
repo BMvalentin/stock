@@ -1,4 +1,19 @@
 import { z } from "zod";
+import { TIPOS_MIME_IMAGEN_PERMITIDOS } from "@/constantes/imagenes";
+import { TAMANO_MAXIMO_ARCHIVO_MARCA } from "@/constantes/marca";
+
+const esquemaArchivoMarca = z.preprocess(
+  (valor) => valor === null || (valor instanceof File && valor.size === 0 && !valor.name)
+    ? undefined
+    : valor,
+  z.file()
+    .min(1, "El archivo está vacío.")
+    .max(TAMANO_MAXIMO_ARCHIVO_MARCA, "La imagen no puede superar 1 MB.")
+    .mime([...TIPOS_MIME_IMAGEN_PERMITIDOS], "Usá una imagen PNG, JPG o WebP.")
+    .optional(),
+);
+
+const esquemaQuitarImagen = z.literal("on").nullish().transform(Boolean);
 
 export const esquemaConfiguracionGeneral = z.object({
   nombreComercio: z
@@ -16,6 +31,10 @@ export const esquemaConfiguracionGeneral = z.object({
     .trim()
     .min(2, "Locale inválido")
     .max(10, "Locale inválido"),
+  logo: esquemaArchivoMarca,
+  favicon: esquemaArchivoMarca,
+  quitarLogo: esquemaQuitarImagen,
+  quitarFavicon: esquemaQuitarImagen,
 });
 
 export const esquemaMetodoPago = z.object({

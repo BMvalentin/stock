@@ -14,13 +14,14 @@ import { ListaMovimientosRecientes } from "@/componentes/dashboard/ListaMovimien
 import { ResumenOperativo } from "@/componentes/dashboard/ResumenOperativo";
 import { SeccionInicioAdmin } from "@/componentes/dashboard/SeccionInicioAdmin";
 import { SimboloComercio } from "@/componentes/ui/SimboloComercio";
+import { obtenerMarcaComercio } from "@/servicios/configuracion/obtenerMarcaComercio";
 
 export const metadata = { title: "Inicio de administración" };
 
 export default async function PaginaInicioAdmin() {
   await requerirAdmin();
 
-  const [configuracion, resumen, criticos, pedidos, movimientos, ventas] =
+  const [configuracion, resumen, criticos, pedidos, movimientos, ventas, marca] =
     await Promise.all([
       obtenerConfiguracionGeneral(),
       obtenerResumenDashboard(),
@@ -28,6 +29,7 @@ export default async function PaginaInicioAdmin() {
       obtenerPedidosRecientes(),
       obtenerMovimientosRecientes(),
       obtenerVentasPorDia(),
+      obtenerMarcaComercio(),
     ]);
 
   const { nombreComercio, moneda, locale } = configuracion;
@@ -36,7 +38,7 @@ export default async function PaginaInicioAdmin() {
     <div className="space-y-5 font-sans [--barra-ventas:#396345]">
       <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 py-2 sm:py-3">
         <div className="flex min-w-0 flex-1 basis-56 items-center gap-3 sm:gap-4">
-          <SimboloComercio />
+          <SimboloComercio logoUrl={marca.logoUrl} />
           <div className="min-w-0">
             <h1 className="font-semibold tracking-tight text-zinc-950 [overflow-wrap:anywhere] text-2xl sm:text-[2rem]">
               {nombreComercio}

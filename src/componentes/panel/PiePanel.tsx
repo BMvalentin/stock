@@ -1,9 +1,10 @@
 import { MarcaPanel } from "@/componentes/panel/MarcaPanel";
+import type { MarcaComercio } from "@/constantes/marca";
 
-export function PiePanel() {
+export function PiePanel({ marca }: { marca: MarcaComercio }) {
   return (
     <footer className="flex min-h-14 w-full shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] sm:px-5">
-      <MarcaPanel />
+      <MarcaPanel marca={marca} />
       <a
         href="https://logabyte.com.ar/"
         target="_blank"

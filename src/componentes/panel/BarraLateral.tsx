@@ -12,6 +12,7 @@ import { ElementoNavegacion } from "@/componentes/panel/ElementoNavegacion";
 import { GrupoNavegacion as AcordeonNavegacion } from "@/componentes/panel/GrupoNavegacion";
 import { MarcaPanel } from "@/componentes/panel/MarcaPanel";
 import { cn } from "@/lib/utilidades/cn";
+import type { MarcaComercio } from "@/constantes/marca";
 
 function gruposParaRol(rol: Rol): GrupoNavegacion[] {
   return rol === "ADMIN"
@@ -21,11 +22,13 @@ function gruposParaRol(rol: Rol): GrupoNavegacion[] {
 
 export function BarraLateral({
   rol,
+  marca,
   compacta = false,
   alNavegar,
   alCerrar,
 }: {
   rol: Rol;
+  marca: MarcaComercio;
   compacta?: boolean;
   alNavegar?: () => void;
   alCerrar?: () => void;
@@ -36,10 +39,10 @@ export function BarraLateral({
   return (
     <div className="flex h-full min-h-0 w-full flex-col">
       <div className={cn(
-        "flex h-14 shrink-0 items-center gap-2",
+        "flex min-h-14 shrink-0 items-center gap-2 py-2",
         compacta ? "justify-center" : "px-4 sm:px-5",
       )}>
-        <MarcaPanel compacta={compacta} />
+        <MarcaPanel marca={marca} compacta={compacta} />
         {alCerrar && (
           <button
             type="button"

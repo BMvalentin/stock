@@ -6,14 +6,17 @@ import { EncabezadoPanel } from "@/componentes/panel/EncabezadoPanel";
 import { PiePanel } from "@/componentes/panel/PiePanel";
 import { cn } from "@/lib/utilidades/cn";
 import type { Rol } from "@/generated/prisma/enums";
+import type { MarcaComercio } from "@/constantes/marca";
 
 export function EnvoltorioPanel({
   children,
+  marca,
   rol,
   nombre,
   email,
 }: {
   children: ReactNode;
+  marca: MarcaComercio;
   rol: Rol;
   nombre: string | null;
   email: string;
@@ -54,7 +57,7 @@ export function EnvoltorioPanel({
       )}>
         <aside id={idBarraLateral} className="hidden min-w-0 lg:block">
           <div className="sticky top-0 flex max-h-[calc(100dvh_-_3.5rem)] flex-col">
-            <BarraLateral rol={rol} compacta={barraCompacta} />
+            <BarraLateral rol={rol} marca={marca} compacta={barraCompacta} />
           </div>
         </aside>
 
@@ -75,7 +78,7 @@ export function EnvoltorioPanel({
           </main>
         </div>
       </div>
-      <PiePanel />
+      <PiePanel marca={marca} />
 
       <dialog
         id={idMenuMovil}
@@ -87,7 +90,7 @@ export function EnvoltorioPanel({
         }}
         className="fixed inset-y-0 start-0 m-0 h-dvh max-h-none w-60 max-w-[calc(100%_-_3rem)] overflow-y-auto overscroll-contain bg-zinc-50 p-0 backdrop:bg-zinc-900/40 lg:hidden"
       >
-        <BarraLateral rol={rol} alNavegar={cerrarMenu} alCerrar={cerrarMenu} />
+        <BarraLateral rol={rol} marca={marca} alNavegar={cerrarMenu} alCerrar={cerrarMenu} />
       </dialog>
     </div>
   );

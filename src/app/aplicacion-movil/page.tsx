@@ -5,11 +5,13 @@ import { requerirSesion } from "@/lib/seguridad/requerirSesion";
 import { obtenerConfiguracionPush } from "@/lib/notificaciones/obtenerConfiguracionPush";
 import { ControlesNotificaciones } from "@/componentes/notificaciones/ControlesNotificaciones";
 import { PiePanel } from "@/componentes/panel/PiePanel";
+import { obtenerMarcaComercio } from "@/servicios/configuracion/obtenerMarcaComercio";
 
 export const metadata: Metadata = { title: "Notificaciones" };
 
 export default async function PaginaAplicacionMovil() {
   const usuario = await requerirSesion();
+  const marca = await obtenerMarcaComercio();
   const clavePublica = obtenerConfiguracionPush()?.publicKey;
 
   return (
@@ -27,7 +29,7 @@ export default async function PaginaAplicacionMovil() {
 
         <ControlesNotificaciones clavePublica={clavePublica} />
       </main>
-      <PiePanel />
+      <PiePanel marca={marca} />
     </div>
   );
 }
