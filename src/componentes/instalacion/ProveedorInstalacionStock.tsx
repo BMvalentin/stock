@@ -45,7 +45,7 @@ export function ProveedorInstalacionStock({ children }: { children: ReactNode })
   }, []);
 
   async function instalar() {
-    if (!solicitud || instalando) return false;
+    if (!solicitud || instalando) return;
 
     setInstalando(true);
     setSolicitud(null);
@@ -54,9 +54,8 @@ export function ProveedorInstalacionStock({ children }: { children: ReactNode })
       await solicitud.prompt();
       const { outcome } = await solicitud.userChoice;
       if (outcome === "accepted") setConfirmada(true);
-      return outcome === "accepted";
     } catch {
-      return false;
+      // La solicitud de instalación solo se puede usar una vez.
     } finally {
       setInstalando(false);
     }
@@ -64,8 +63,7 @@ export function ProveedorInstalacionStock({ children }: { children: ReactNode })
 
   return (
     <ContextoInstalacionStock.Provider value={{
-      disponible: solicitud !== null,
-      instalada: confirmada || modoAplicacion,
+      disponible: solicitud !== null && !confirmada && !modoAplicacion,
       instalando,
       modoAplicacion,
       instalar,

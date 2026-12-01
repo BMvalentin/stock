@@ -71,9 +71,10 @@ en desarrollo local es válido `AUTH_URL="http://localhost:3000"`.
 
 ## Aplicación móvil y notificaciones
 
-Con el sitio desplegado por HTTPS, abrí **Aplicación móvil** desde el menú
-de usuario y tocá **Instalar**. Confirmá la instalación en el navegador
-o seguí los pasos que muestra el modal en iPhone.
+Con el sitio desplegado por HTTPS, **Instalar Stock** aparece en el menú
+de usuario cuando el navegador ofrece la instalación. Tocá **Instalar**
+y confirmá en el diálogo del navegador. En iPhone, Safari gestiona la
+instalación desde su propio menú.
 
 Para habilitar el envío, ejecutá `npx web-push generate-vapid-keys` y
 configurá estas variables en Vercel para Production.

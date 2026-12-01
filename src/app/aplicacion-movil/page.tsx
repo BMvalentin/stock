@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { InstruccionesInstalacionStock } from "@/componentes/instalacion/InstruccionesInstalacionStock";
 import { requerirSesion } from "@/lib/seguridad/requerirSesion";
 import { obtenerConfiguracionPush } from "@/lib/notificaciones/obtenerConfiguracionPush";
 import { ControlesNotificaciones } from "@/componentes/notificaciones/ControlesNotificaciones";
 
-export const metadata: Metadata = { title: "Aplicación móvil" };
+export const metadata: Metadata = { title: "Notificaciones" };
 
 export default async function PaginaAplicacionMovil() {
   const usuario = await requerirSesion();
@@ -23,12 +22,7 @@ export default async function PaginaAplicacionMovil() {
           Volver al panel
         </Link>
 
-        <h1 className="text-2xl font-semibold tracking-tight">Aplicación móvil</h1>
-
-        <section className="space-y-3 rounded-xl border border-zinc-200 bg-white p-5">
-          <h2 className="font-semibold">Instalar en el celular</h2>
-          <InstruccionesInstalacionStock />
-        </section>
+        <h1 className="text-2xl font-semibold tracking-tight">Notificaciones</h1>
 
         <ControlesNotificaciones clavePublica={clavePublica} />
       </div>

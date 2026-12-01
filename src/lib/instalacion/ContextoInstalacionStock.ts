@@ -7,8 +7,7 @@ export type SolicitudInstalacion = Event & {
 
 export const ContextoInstalacionStock = createContext<{
   disponible: boolean;
-  instalada: boolean;
   instalando: boolean;
   modoAplicacion: boolean;
-  instalar: () => Promise<boolean>;
+  instalar: () => Promise<void>;
 } | null>(null);

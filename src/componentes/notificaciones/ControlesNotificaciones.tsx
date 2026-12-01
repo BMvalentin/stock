@@ -113,7 +113,7 @@ export function ControlesNotificaciones({ clavePublica }: { clavePublica?: strin
 
   return (
     <section className="space-y-3 rounded-xl border border-zinc-200 bg-white p-5">
-      <h2 className="font-semibold">Notificaciones</h2>
+      <h2 className="font-semibold">Este dispositivo</h2>
       <p className="text-sm text-zinc-600">
         Activá los avisos y enviá una prueba a este dispositivo.
       </p>
