@@ -69,6 +69,27 @@ Preview funcionan sin fijar la URL. Definir `AUTH_URL` con `localhost` rompe el
 login con Google en producción (Google recibe un `redirect_uri` inválido). Solo
 en desarrollo local es válido `AUTH_URL="http://localhost:3000"`.
 
+## Aplicación móvil y notificaciones
+
+Con el sitio desplegado por HTTPS, abrí **Aplicación móvil** desde el menú
+de usuario. En Android, instalá Stock desde el menú de Chrome. En iPhone
+(iOS 16.4 o posterior), usá **Compartir → Agregar a inicio** en Safari
+y abrí Stock desde su ícono para activar los avisos.
+
+Para habilitar el envío, ejecutá `npx web-push generate-vapid-keys` y
+configurá estas variables en Vercel para Production.
+
+| Variable | Valor |
+| --- | --- |
+| `VAPID_PUBLIC_KEY` | Clave pública generada. |
+| `VAPID_PRIVATE_KEY` | Clave privada del mismo par. Guardala como secreta. |
+| `VAPID_SUBJECT` | Correo de contacto, por ejemplo `mailto:contacto@ejemplo.com`. |
+
+Volvé a desplegar para aplicar las variables y la migración de suscripciones.
+En el celular, iniciá sesión, abrí **Aplicación móvil**, tocá **Activar
+notificaciones**, concedé el permiso y elegí **Enviar prueba**. Cada
+dispositivo se activa por separado.
+
 ## Roles
 
 - **ADMIN**: acceso completo.

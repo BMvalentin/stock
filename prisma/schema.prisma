@@ -34,6 +34,8 @@ model User {
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 
+  suscripcionesPush SuscripcionPush[]
+
   movimientos          MovimientoStock[]
   pedidos              Pedido[]
   pagos                Pago[]
@@ -47,6 +49,18 @@ model User {
   @@index([activo])
   // Listado de empleados: filtra por estado/rol y ordena por nombre.
   @@index([activo, rol, name])
+}
+
+model SuscripcionPush {
+  id              String    @id @db.Char(64)
+  usuarioId       String
+  endpoint        String    @db.Text
+  p256dh          String    @db.VarChar(87)
+  auth            String    @db.VarChar(22)
+  ultimaPruebaEn  DateTime?
+  usuario         User      @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@index([usuarioId])
 }
 
 // ============================================================

@@ -17,6 +17,17 @@ const rutasAntiguas = [
 ];
 
 const nextConfig: NextConfig = {
+  async headers() {
+    return [
+      {
+        source: "/notificaciones.js",
+        headers: [
+          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+          { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self'" },
+        ],
+      },
+    ];
+  },
   // Redirecciones temporales desde las rutas anteriores a su nueva ubicación
   // bajo /admin. Se conservan para no romper enlaces guardados.
   async redirects() {

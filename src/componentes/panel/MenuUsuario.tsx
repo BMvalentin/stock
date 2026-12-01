@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, LogOut } from "lucide-react";
+import Link from "next/link";
+import { ChevronDown, LogOut, Smartphone } from "lucide-react";
 import { ETIQUETAS_ROL } from "@/constantes/roles";
 import type { Rol } from "@/generated/prisma/enums";
 
@@ -59,6 +60,15 @@ export function MenuUsuario({
               <p className="truncate text-xs text-zinc-500">{email}</p>
             </div>
             <div className="my-1 h-px bg-zinc-100" />
+            <Link
+              href="/aplicacion-movil"
+              role="menuitem"
+              onClick={() => setAbierto(false)}
+              className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm text-zinc-700 transition-colors hover:bg-zinc-100"
+            >
+              <Smartphone className="h-4 w-4" strokeWidth={1.75} />
+              Aplicación móvil
+            </Link>
             <a
               href="/auth/logout?returnTo=/login"
               role="menuitem"
