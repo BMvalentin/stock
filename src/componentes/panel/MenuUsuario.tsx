@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
+import { useRef, useState } from "react";
 import { ChevronDown, LogOut, Smartphone } from "lucide-react";
+import { ModalInstalacionStock } from "@/componentes/instalacion/ModalInstalacionStock";
 import { ETIQUETAS_ROL } from "@/constantes/roles";
 import type { Rol } from "@/generated/prisma/enums";
 
@@ -16,11 +16,14 @@ export function MenuUsuario({
   rol: Rol;
 }) {
   const [abierto, setAbierto] = useState(false);
+  const [instalacionAbierta, setInstalacionAbierta] = useState(false);
+  const botonMenu = useRef<HTMLButtonElement>(null);
   const inicial = (nombre ?? email).charAt(0).toUpperCase();
 
   return (
     <div className="relative">
       <button
+        ref={botonMenu}
         type="button"
         onClick={() => setAbierto((valor) => !valor)}
         aria-haspopup="menu"
@@ -60,15 +63,20 @@ export function MenuUsuario({
               <p className="truncate text-xs text-zinc-500">{email}</p>
             </div>
             <div className="my-1 h-px bg-zinc-100" />
-            <Link
-              href="/aplicacion-movil"
+            <button
+              type="button"
               role="menuitem"
-              onClick={() => setAbierto(false)}
+              aria-haspopup="dialog"
+              onClick={() => {
+                botonMenu.current?.focus();
+                setAbierto(false);
+                setInstalacionAbierta(true);
+              }}
               className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm text-zinc-700 transition-colors hover:bg-zinc-100"
             >
               <Smartphone className="h-4 w-4" strokeWidth={1.75} />
               Aplicación móvil
-            </Link>
+            </button>
             <a
               href="/auth/logout?returnTo=/login"
               role="menuitem"
@@ -80,6 +88,10 @@ export function MenuUsuario({
           </div>
         </>
       ) : null}
+      <ModalInstalacionStock
+        abierto={instalacionAbierta}
+        alCerrar={() => setInstalacionAbierta(false)}
+      />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { ProveedorInstalacionStock } from "@/componentes/instalacion/ProveedorInstalacionStock";
 import { RegistrarNotificaciones } from "@/componentes/notificaciones/RegistrarNotificaciones";
 
 const geistSans = Geist({
@@ -32,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <RegistrarNotificaciones />
-        {children}
+        <ProveedorInstalacionStock>{children}</ProveedorInstalacionStock>
       </body>
     </html>
   );

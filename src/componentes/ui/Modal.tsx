@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utilidades/cn";
 
@@ -26,54 +26,62 @@ export function Modal({
   ancho?: keyof typeof ANCHOS;
   children: ReactNode;
 }) {
+  const dialogo = useRef<HTMLDialogElement>(null);
+  const id = useId();
+
   useEffect(() => {
-    if (!abierto) return;
+    const elemento = dialogo.current;
+    if (!abierto || !elemento) return;
 
-    function alPresionar(evento: KeyboardEvent) {
-      if (evento.key === "Escape") alCerrar();
-    }
+    const focoAnterior = document.activeElement;
+    elemento.showModal();
 
-    document.addEventListener("keydown", alPresionar);
-    return () => document.removeEventListener("keydown", alPresionar);
-  }, [abierto, alCerrar]);
+    return () => {
+      elemento.close();
+      if (focoAnterior instanceof HTMLElement && focoAnterior.isConnected) {
+        focoAnterior.focus({ preventScroll: true });
+      }
+    };
+  }, [abierto]);
 
   if (!abierto) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto p-4 sm:items-center">
-      <button
-        type="button"
-        aria-label="Cerrar"
-        className="fixed inset-0 bg-zinc-900/40"
-        onClick={alCerrar}
-      />
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={titulo}
-        className={cn(
-          "relative z-10 my-8 w-full rounded-xl border border-zinc-200 bg-white shadow-xl",
-          ANCHOS[ancho],
-        )}
-      >
+    <dialog
+      ref={dialogo}
+      aria-labelledby={`${id}-titulo`}
+      aria-describedby={descripcion ? `${id}-descripcion` : undefined}
+      className={cn(
+        "fixed inset-0 mx-auto mb-auto mt-12 max-h-[calc(100dvh_-_4rem)] w-[calc(100%_-_2rem)] overflow-y-auto overscroll-contain rounded-xl border border-zinc-200 bg-white p-0 shadow-xl backdrop:bg-zinc-900/40 sm:my-auto sm:max-h-[calc(100dvh_-_2rem)]",
+        ANCHOS[ancho],
+      )}
+      onCancel={(evento) => {
+        evento.preventDefault();
+        alCerrar();
+      }}
+      onClick={(evento) => {
+        if (evento.target === evento.currentTarget) alCerrar();
+      }}
+    >
+      <div>
         <div className="flex items-start justify-between gap-4 border-b border-zinc-100 px-5 py-4">
           <div className="space-y-0.5">
-            <h2 className="text-base font-semibold text-zinc-900">{titulo}</h2>
+            <h2 id={`${id}-titulo`} className="text-base font-semibold text-zinc-900">{titulo}</h2>
             {descripcion ? (
-              <p className="text-sm text-zinc-500">{descripcion}</p>
+              <p id={`${id}-descripcion`} className="text-sm text-zinc-500">{descripcion}</p>
             ) : null}
           </div>
           <button
             type="button"
             onClick={alCerrar}
             aria-label="Cerrar"
-            className="-mr-1 rounded-md p-1 text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-700"
+            className="-my-2 -mr-2 grid size-9 place-items-center rounded-md text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-700"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
         <div className="px-5 py-4">{children}</div>
       </div>
-    </div>
+    </dialog>
   );
 }

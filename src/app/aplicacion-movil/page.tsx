@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { InstruccionesInstalacionStock } from "@/componentes/instalacion/InstruccionesInstalacionStock";
 import { requerirSesion } from "@/lib/seguridad/requerirSesion";
 import { obtenerConfiguracionPush } from "@/lib/notificaciones/obtenerConfiguracionPush";
 import { ControlesNotificaciones } from "@/componentes/notificaciones/ControlesNotificaciones";
@@ -26,14 +27,7 @@ export default async function PaginaAplicacionMovil() {
 
         <section className="space-y-3 rounded-xl border border-zinc-200 bg-white p-5">
           <h2 className="font-semibold">Instalar en el celular</h2>
-          <p className="text-sm text-zinc-600">
-            <strong className="font-medium text-zinc-900">Android</strong>
-            {" · "}En Chrome, abrí el menú y elegí «Instalar aplicación» o «Agregar a la pantalla principal».
-          </p>
-          <p className="text-sm text-zinc-600">
-            <strong className="font-medium text-zinc-900">iPhone</strong>
-            {" · "}En Safari, tocá Compartir y elegí «Agregar a inicio». Después, abrí Stock desde su ícono.
-          </p>
+          <InstruccionesInstalacionStock />
         </section>
 
         <ControlesNotificaciones clavePublica={clavePublica} />
