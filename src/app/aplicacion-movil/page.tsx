@@ -4,6 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import { requerirSesion } from "@/lib/seguridad/requerirSesion";
 import { obtenerConfiguracionPush } from "@/lib/notificaciones/obtenerConfiguracionPush";
 import { ControlesNotificaciones } from "@/componentes/notificaciones/ControlesNotificaciones";
+import { PiePanel } from "@/componentes/panel/PiePanel";
 
 export const metadata: Metadata = { title: "Notificaciones" };
 
@@ -12,8 +13,8 @@ export default async function PaginaAplicacionMovil() {
   const clavePublica = obtenerConfiguracionPush()?.publicKey;
 
   return (
-    <main className="min-h-screen bg-zinc-50 px-4 py-8 text-zinc-900 sm:py-12">
-      <div className="mx-auto max-w-xl space-y-6">
+    <div className="flex min-h-dvh flex-col bg-zinc-50 text-zinc-900">
+      <main className="mx-auto w-full max-w-xl flex-1 space-y-6 px-4 py-8 sm:px-5 sm:py-12">
         <Link
           href={usuario.rol === "ADMIN" ? "/admin" : "/empleado"}
           className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-zinc-600 hover:text-zinc-950"
@@ -25,7 +26,8 @@ export default async function PaginaAplicacionMovil() {
         <h1 className="text-2xl font-semibold tracking-tight">Notificaciones</h1>
 
         <ControlesNotificaciones clavePublica={clavePublica} />
-      </div>
-    </main>
+      </main>
+      <PiePanel />
+    </div>
   );
 }

@@ -1,8 +1,10 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { BarraLateral } from "@/componentes/panel/BarraLateral";
 import { EncabezadoPanel } from "@/componentes/panel/EncabezadoPanel";
+import { PiePanel } from "@/componentes/panel/PiePanel";
+import { cn } from "@/lib/utilidades/cn";
 import type { Rol } from "@/generated/prisma/enums";
 
 export function EnvoltorioPanel({
@@ -16,39 +18,77 @@ export function EnvoltorioPanel({
   nombre: string | null;
   email: string;
 }) {
-  const [menuAbierto, setMenuAbierto] = useState(false);
+  const idBarraLateral = useId();
+  const idMenuMovil = useId();
+  const menuMovil = useRef<HTMLDialogElement>(null);
+  const [barraCompacta, setBarraCompacta] = useState(false);
+  const [menuMovilAbierto, setMenuMovilAbierto] = useState(false);
+
+  function abrirMenu() {
+    const menu = menuMovil.current;
+    if (!menu || menu.open) return;
+    menu.showModal();
+    setMenuMovilAbierto(true);
+  }
+
+  function cerrarMenu() {
+    menuMovil.current?.close();
+  }
+
+  useEffect(() => {
+    const pantallaEscritorio = window.matchMedia("(min-width: 64rem)");
+
+    function alCambiarPantalla(evento: MediaQueryListEvent) {
+      if (evento.matches) menuMovil.current?.close();
+    }
+
+    pantallaEscritorio.addEventListener("change", alCambiarPantalla);
+    return () => pantallaEscritorio.removeEventListener("change", alCambiarPantalla);
+  }, []);
 
   return (
-    <div className="min-h-screen min-w-0 bg-zinc-50">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-zinc-200 lg:block">
-        <BarraLateral rol={rol} />
-      </aside>
-
-      {menuAbierto ? (
-        <div className="fixed inset-0 z-40 lg:hidden">
-          <button
-            type="button"
-            aria-label="Cerrar menú"
-            className="absolute inset-0 bg-zinc-900/40"
-            onClick={() => setMenuAbierto(false)}
-          />
-          <div className="absolute inset-y-0 left-0 w-64 max-w-[calc(100%_-_3rem)] border-r border-zinc-200 shadow-xl">
-            <BarraLateral rol={rol} alNavegar={() => setMenuAbierto(false)} />
+    <div className="flex min-h-dvh min-w-0 flex-col bg-zinc-50 text-zinc-900">
+      <div className={cn(
+        "grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)]",
+        barraCompacta ? "lg:grid-cols-[3.5rem_minmax(0,1fr)]" : "lg:grid-cols-[11.5rem_minmax(0,1fr)]",
+      )}>
+        <aside id={idBarraLateral} className="hidden min-w-0 lg:block">
+          <div className="sticky top-0 flex max-h-[calc(100dvh_-_3.5rem)] flex-col">
+            <BarraLateral rol={rol} compacta={barraCompacta} />
           </div>
-        </div>
-      ) : null}
+        </aside>
 
-      <div className="lg:pl-64">
-        <EncabezadoPanel
-          nombre={nombre}
-          email={email}
-          rol={rol}
-          alAbrirMenu={() => setMenuAbierto(true)}
-        />
-        <main className="mx-auto w-full min-w-0 max-w-7xl p-4 sm:p-6 lg:p-8">
-          {children}
-        </main>
+        <div className="min-w-0">
+          <EncabezadoPanel
+            nombre={nombre}
+            email={email}
+            rol={rol}
+            idBarraLateral={idBarraLateral}
+            idMenuMovil={idMenuMovil}
+            barraCompacta={barraCompacta}
+            menuMovilAbierto={menuMovilAbierto}
+            alAbrirMenu={abrirMenu}
+            alAlternarBarra={() => setBarraCompacta((estado) => !estado)}
+          />
+          <main className="mx-auto w-full min-w-0 max-w-7xl px-4 py-5 sm:px-5">
+            {children}
+          </main>
+        </div>
       </div>
+      <PiePanel />
+
+      <dialog
+        id={idMenuMovil}
+        ref={menuMovil}
+        aria-label="Menú lateral"
+        onClose={() => setMenuMovilAbierto(false)}
+        onClick={(evento) => {
+          if (evento.target === evento.currentTarget) cerrarMenu();
+        }}
+        className="fixed inset-y-0 start-0 m-0 h-dvh max-h-none w-60 max-w-[calc(100%_-_3rem)] overflow-y-auto overscroll-contain bg-zinc-50 p-0 backdrop:bg-zinc-900/40 lg:hidden"
+      >
+        <BarraLateral rol={rol} alNavegar={cerrarMenu} alCerrar={cerrarMenu} />
+      </dialog>
     </div>
   );
 }

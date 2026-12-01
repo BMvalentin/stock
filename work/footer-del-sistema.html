@@ -1,0 +1,364 @@
+<div id="vista-footer-stock">
+  <div class="nav nav-pills" role="tablist" aria-label="Vista del footer por dispositivo">
+    <button class="nav-link active" id="footer-stock-tab-escritorio" role="tab" aria-controls="footer-stock-escritorio" aria-selected="true" type="button">Escritorio</button>
+    <button class="nav-link" id="footer-stock-tab-celular" role="tab" aria-controls="footer-stock-celular" aria-selected="false" type="button">Celular</button>
+  </div>
+
+  <div id="footer-stock-escritorio" role="tabpanel" aria-labelledby="footer-stock-tab-escritorio">
+    <div class="panel-stock">
+      <div class="marco-stock">
+        <aside class="lateral-stock" id="footer-stock-menu-escritorio">
+          <div class="marca-lateral">
+            <span class="monograma" aria-hidden="true">S</span>
+            <span class="nombre-lateral">Gestión de Stock</span>
+            <button class="boton-menu cursor-interaction" data-cerrar-menu type="button" aria-label="Cerrar menú lateral" hidden><i data-lucide="x" aria-hidden="true"></i></button>
+          </div>
+          <nav class="navegacion-stock" aria-label="Menú lateral">
+            <span class="item-lateral actual"><i data-lucide="layout-dashboard" aria-hidden="true"></i><span class="nombre-lateral">Dashboard</span></span>
+            <span class="item-lateral"><i data-lucide="shopping-cart" aria-hidden="true"></i><span class="nombre-lateral">Pedidos</span></span>
+            <span class="item-lateral"><i data-lucide="package" aria-hidden="true"></i><span class="nombre-lateral">Productos</span></span>
+            <span class="item-lateral"><i data-lucide="boxes" aria-hidden="true"></i><span class="nombre-lateral">Stock</span></span>
+          </nav>
+        </aside>
+        <div class="cortina-stock" aria-hidden="true" hidden></div>
+        <div class="columna-stock">
+          <header class="cabecera-stock">
+            <div class="titulo-stock">
+              <button class="boton-menu cursor-interaction" data-alternar-menu type="button" aria-controls="footer-stock-menu-escritorio" aria-expanded="true" aria-label="Contraer menú lateral"><i data-lucide="panel-left" aria-hidden="true"></i></button>
+              <span>Dashboard</span>
+            </div>
+            <span class="perfil-stock" aria-hidden="true">V</span>
+          </header>
+          <div class="contenido-stock">
+            <section class="actividad-stock" aria-label="Pedidos recientes">
+              <h2>Pedidos recientes</h2>
+              <div class="estado-stock">
+                <i data-lucide="shopping-cart" aria-hidden="true"></i>
+                <div>
+                  <p>Sin pedidos todavía</p>
+                  <p>Los pedidos creados aparecerán acá.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+      <footer class="footer-stock">
+        <div class="marca-footer"><span class="monograma" aria-hidden="true">S</span><span>Gestión de Stock</span></div>
+        <span class="version-footer" aria-label="Versión 0.1.0">v0.1.0</span>
+      </footer>
+    </div>
+  </div>
+
+  <div id="footer-stock-celular" role="tabpanel" aria-labelledby="footer-stock-tab-celular" hidden>
+    <div class="panel-stock" data-movil="true" data-vista-celular>
+      <div class="marco-stock">
+        <aside class="lateral-stock" id="footer-stock-menu-celular" hidden>
+          <div class="marca-lateral">
+            <span class="monograma" aria-hidden="true">S</span>
+            <span class="nombre-lateral">Gestión de Stock</span>
+            <button class="boton-menu cursor-interaction" data-cerrar-menu type="button" aria-label="Cerrar menú lateral"><i data-lucide="x" aria-hidden="true"></i></button>
+          </div>
+          <nav class="navegacion-stock" aria-label="Menú lateral">
+            <span class="item-lateral actual"><i data-lucide="layout-dashboard" aria-hidden="true"></i><span class="nombre-lateral">Dashboard</span></span>
+            <span class="item-lateral"><i data-lucide="shopping-cart" aria-hidden="true"></i><span class="nombre-lateral">Pedidos</span></span>
+            <span class="item-lateral"><i data-lucide="package" aria-hidden="true"></i><span class="nombre-lateral">Productos</span></span>
+            <span class="item-lateral"><i data-lucide="boxes" aria-hidden="true"></i><span class="nombre-lateral">Stock</span></span>
+          </nav>
+        </aside>
+        <div class="cortina-stock" aria-hidden="true" hidden></div>
+        <div class="columna-stock">
+          <header class="cabecera-stock">
+            <div class="titulo-stock">
+              <button class="boton-menu cursor-interaction" data-alternar-menu type="button" aria-controls="footer-stock-menu-celular" aria-expanded="false" aria-label="Abrir menú lateral"><i data-lucide="menu" aria-hidden="true"></i></button>
+              <span>Dashboard</span>
+            </div>
+            <span class="perfil-stock" aria-hidden="true">V</span>
+          </header>
+          <div class="contenido-stock">
+            <section class="actividad-stock" aria-label="Pedidos recientes">
+              <h2>Pedidos recientes</h2>
+              <div class="estado-stock">
+                <i data-lucide="shopping-cart" aria-hidden="true"></i>
+                <div>
+                  <p>Sin pedidos todavía</p>
+                  <p>Los pedidos creados aparecerán acá.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+      <footer class="footer-stock">
+        <div class="marca-footer"><span class="monograma" aria-hidden="true">S</span><span>Gestión de Stock</span></div>
+        <span class="version-footer" aria-label="Versión 0.1.0">v0.1.0</span>
+      </footer>
+    </div>
+  </div>
+</div>
+
+<style>
+  #vista-footer-stock {
+    display: grid;
+    gap: 14px;
+    min-inline-size: 0;
+  }
+
+  #vista-footer-stock .panel-stock {
+    color-scheme: light dark;
+    --stock-superficie: light-dark(#fafafa, #18181b);
+    --stock-tinta: light-dark(#18181b, #fafafa);
+    --stock-secundario: light-dark(#52525b, #b5b5bf);
+    --stock-activo: light-dark(#ededf0, #29292d);
+    --stock-marca-fondo: light-dark(#18181b, #ededf0);
+    --stock-marca-tinta: light-dark(#fff, #18181b);
+    --stock-cortina: light-dark(rgb(24 24 27 / .35), rgb(0 0 0 / .55));
+    --stock-margen: 20px;
+    --stock-altura-barra: 56px;
+    display: flex;
+    flex-direction: column;
+    min-block-size: 330px;
+    min-inline-size: 0;
+    border-radius: 9px;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    background: var(--stock-superficie);
+    color: var(--stock-tinta);
+    font: 14px/1.45 Arial, Helvetica, sans-serif;
+  }
+
+  #vista-footer-stock .panel-stock * { box-sizing: border-box; }
+  #vista-footer-stock [hidden] { display: none !important; }
+
+  #vista-footer-stock .marco-stock {
+    position: relative;
+    display: grid;
+    flex: 1;
+    grid-template-columns: 184px minmax(0, 1fr);
+    min-inline-size: 0;
+  }
+
+  #vista-footer-stock .panel-stock[data-compacto] .marco-stock {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+
+  #vista-footer-stock .panel-stock[data-compacto] .nombre-lateral {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  #vista-footer-stock .panel-stock[data-compacto] .marca-lateral,
+  #vista-footer-stock .panel-stock[data-compacto] .item-lateral {
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  #vista-footer-stock .lateral-stock {
+    display: grid;
+    align-content: start;
+    background: var(--stock-superficie);
+  }
+
+  #vista-footer-stock .marca-lateral,
+  #vista-footer-stock .marca-footer,
+  #vista-footer-stock .titulo-stock {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-inline-size: 0;
+  }
+
+  #vista-footer-stock .marca-lateral {
+    min-block-size: var(--stock-altura-barra);
+    padding-inline: var(--stock-margen);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  #vista-footer-stock .monograma,
+  #vista-footer-stock .perfil-stock {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: 24px;
+    block-size: 24px;
+    border-radius: 6px;
+    background: var(--stock-marca-fondo);
+    color: var(--stock-marca-tinta);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  #vista-footer-stock .perfil-stock {
+    border-radius: 50%;
+    background: var(--stock-activo);
+    color: var(--stock-tinta);
+  }
+
+  #vista-footer-stock .navegacion-stock {
+    display: grid;
+    gap: 3px;
+    padding: 8px calc(var(--stock-margen) - 8px);
+  }
+  #vista-footer-stock .item-lateral {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 8px;
+    color: var(--stock-secundario);
+    font-size: 13px;
+  }
+  #vista-footer-stock .navegacion-stock .actual { border-radius: 6px; background: var(--stock-activo); color: var(--stock-tinta); }
+
+  #vista-footer-stock .boton-menu {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: 36px;
+    block-size: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--stock-secundario);
+  }
+  #vista-footer-stock .boton-menu:hover { background: var(--stock-activo); color: var(--stock-tinta); }
+
+  #vista-footer-stock .columna-stock { display: flex; flex-direction: column; min-inline-size: 0; }
+  #vista-footer-stock .cabecera-stock {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-block-size: var(--stock-altura-barra);
+    padding-inline: var(--stock-margen);
+  }
+
+  #vista-footer-stock .contenido-stock { flex: 1; padding: var(--stock-margen); }
+  #vista-footer-stock .actividad-stock h2 {
+    margin: 0;
+    font: 600 14px/1.45 Arial, Helvetica, sans-serif;
+  }
+  #vista-footer-stock .estado-stock {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-block: 16px;
+  }
+  #vista-footer-stock .estado-stock > :first-child { color: var(--stock-secundario); }
+  #vista-footer-stock .estado-stock p { margin: 0; }
+  #vista-footer-stock .estado-stock p + p { margin-block-start: 4px; color: var(--stock-secundario); font-size: 12px; }
+
+  #vista-footer-stock .footer-stock {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 20px;
+    min-block-size: var(--stock-altura-barra);
+    padding: 10px var(--stock-margen) max(10px, env(safe-area-inset-bottom));
+    font-size: 13px;
+  }
+  #vista-footer-stock .marca-footer { font-weight: 600; }
+  #vista-footer-stock .version-footer {
+    color: var(--stock-secundario);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  #vista-footer-stock .panel-stock [data-lucide],
+  #vista-footer-stock .panel-stock svg { flex: none; inline-size: 16px; block-size: 16px; }
+
+  #footer-stock-celular .panel-stock { inline-size: min(100%, 390px); margin-inline: auto; }
+  #vista-footer-stock .panel-stock[data-movil] { --stock-margen: 16px; }
+  #vista-footer-stock .panel-stock[data-movil] .marco-stock { grid-template-columns: minmax(0, 1fr); }
+  #vista-footer-stock .panel-stock[data-movil] .lateral-stock {
+    position: absolute;
+    z-index: 2;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: min(238px, calc(100% - 44px));
+  }
+  #vista-footer-stock .panel-stock[data-movil] .marca-lateral { padding-inline-end: 6px; }
+  #vista-footer-stock [data-cerrar-menu] { margin-inline-start: auto; }
+  #vista-footer-stock .cortina-stock {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: var(--stock-cortina);
+  }
+
+  @media (pointer: coarse) {
+    #vista-footer-stock .boton-menu { inline-size: 44px; block-size: 44px; }
+  }
+</style>
+
+<script>
+  (() => {
+    const vista = document.getElementById("vista-footer-stock");
+    const pantallaEstrecha = window.matchMedia("(max-width: 660px)");
+
+    for (const panel of vista.querySelectorAll(".panel-stock")) {
+      const alternar = panel.querySelector("[data-alternar-menu]");
+      const cerrar = panel.querySelector("[data-cerrar-menu]");
+      const lateral = panel.querySelector(".lateral-stock");
+      const cortina = panel.querySelector(".cortina-stock");
+      const columna = panel.querySelector(".columna-stock");
+      let compacto = false;
+      let abierto = false;
+
+      function esMovil() {
+        return panel.hasAttribute("data-vista-celular") || pantallaEstrecha.matches;
+      }
+
+      function actualizar() {
+        const movil = esMovil();
+        panel.toggleAttribute("data-movil", movil);
+        panel.toggleAttribute("data-compacto", !movil && compacto);
+        lateral.hidden = movil && !abierto;
+        cortina.hidden = !movil || !abierto;
+        cerrar.hidden = !movil;
+        columna.inert = movil && abierto;
+        alternar.setAttribute("aria-expanded", String(movil ? abierto : !compacto));
+        const accion = movil
+          ? (abierto ? "Cerrar menú lateral" : "Abrir menú lateral")
+          : (compacto ? "Expandir menú lateral" : "Contraer menú lateral");
+        alternar.setAttribute("aria-label", accion);
+        alternar.dataset.tooltip = accion;
+      }
+
+      function cerrarMenu() {
+        if (!esMovil() || !abierto) return;
+        abierto = false;
+        actualizar();
+        alternar.focus();
+      }
+
+      alternar.addEventListener("click", () => {
+        if (esMovil()) {
+          abierto = true;
+          actualizar();
+          cerrar.focus();
+        } else {
+          compacto = !compacto;
+          actualizar();
+        }
+      });
+      cerrar.addEventListener("click", cerrarMenu);
+      cortina.addEventListener("click", cerrarMenu);
+      panel.addEventListener("keydown", (evento) => {
+        if (evento.key === "Escape") cerrarMenu();
+      });
+      pantallaEstrecha.addEventListener("change", () => {
+        if (esMovil() !== panel.hasAttribute("data-movil")) {
+          abierto = false;
+          actualizar();
+        }
+      });
+      actualizar();
+    }
+  })();
+</script>

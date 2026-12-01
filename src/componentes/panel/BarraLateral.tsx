@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { X } from "lucide-react";
 import {
   GRUPOS_NAVEGACION_ADMIN,
   GRUPOS_NAVEGACION_EMPLEADO,
@@ -9,6 +10,8 @@ import {
 import type { Rol } from "@/generated/prisma/enums";
 import { ElementoNavegacion } from "@/componentes/panel/ElementoNavegacion";
 import { GrupoNavegacion as AcordeonNavegacion } from "@/componentes/panel/GrupoNavegacion";
+import { MarcaPanel } from "@/componentes/panel/MarcaPanel";
+import { cn } from "@/lib/utilidades/cn";
 
 function gruposParaRol(rol: Rol): GrupoNavegacion[] {
   return rol === "ADMIN"
@@ -18,28 +21,46 @@ function gruposParaRol(rol: Rol): GrupoNavegacion[] {
 
 export function BarraLateral({
   rol,
+  compacta = false,
   alNavegar,
+  alCerrar,
 }: {
   rol: Rol;
+  compacta?: boolean;
   alNavegar?: () => void;
+  alCerrar?: () => void;
 }) {
   const rutaActual = usePathname();
   const grupos = gruposParaRol(rol);
 
   return (
-    <div className="flex h-full flex-col bg-white">
-      <div className="flex h-14 items-center gap-2 border-b border-zinc-200 px-5">
-        <span className="flex h-7 w-7 items-center justify-center rounded-md bg-zinc-900 text-xs font-bold text-white">
-          S
-        </span>
-        <span className="text-sm font-semibold tracking-tight text-zinc-900">
-          Gestión de Stock
-        </span>
+    <div className="flex h-full min-h-0 w-full flex-col">
+      <div className={cn(
+        "flex h-14 shrink-0 items-center gap-2",
+        compacta ? "justify-center" : "px-4 sm:px-5",
+      )}>
+        <MarcaPanel compacta={compacta} />
+        {alCerrar && (
+          <button
+            type="button"
+            aria-label="Cerrar menú lateral"
+            onClick={alCerrar}
+            className="ml-auto grid size-11 shrink-0 place-items-center rounded-md text-zinc-600 hover:bg-zinc-200/60 hover:text-zinc-900"
+          >
+            <X className="size-5" aria-hidden="true" strokeWidth={1.75} />
+          </button>
+        )}
       </div>
 
-      <nav className="flex-1 space-y-0.5 overflow-y-auto p-3">
+      <nav
+        aria-label="Menú principal"
+        className={cn(
+          "min-h-0 flex-1 space-y-0.5 overflow-y-auto overscroll-contain py-2",
+          compacta ? "px-1.5" : "px-2 sm:px-3",
+        )}
+      >
         {grupos.map((grupo, indice) =>
-          grupo.titulo ? (
+          grupo.titulo && !compacta ? (
             <AcordeonNavegacion
               key={grupo.titulo}
               grupo={grupo}
@@ -53,6 +74,7 @@ export function BarraLateral({
                   key={item.ruta}
                   item={item}
                   rutaActual={rutaActual}
+                  compacto={compacta}
                   alNavegar={alNavegar}
                 />
               ))}
