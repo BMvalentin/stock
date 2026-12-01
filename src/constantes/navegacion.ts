@@ -34,7 +34,7 @@ export type GrupoNavegacion = {
 export const GRUPOS_NAVEGACION_ADMIN: GrupoNavegacion[] = [
   {
     items: [
-      { etiqueta: "Dashboard", ruta: "/admin", icono: LayoutDashboard },
+      { etiqueta: "Inicio", ruta: "/admin", icono: LayoutDashboard },
       { etiqueta: "Pedidos", ruta: "/admin/pedidos", icono: ShoppingCart },
       { etiqueta: "Productos", ruta: "/admin/productos", icono: Package },
       { etiqueta: "Stock", ruta: "/admin/stock", icono: Boxes },
@@ -84,7 +84,7 @@ export const GRUPOS_NAVEGACION_EMPLEADO: GrupoNavegacion[] = [
 
 // Etiquetas legibles para las migas de pan (ruta completa -> texto).
 export const ETIQUETAS_RUTA: Record<string, string> = {
-  "/admin": "Dashboard",
+  "/admin": "Inicio",
   "/admin/productos": "Productos",
   "/admin/categorias": "Categorías",
   "/admin/proveedores": "Proveedores",

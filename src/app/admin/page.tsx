@@ -1,10 +1,5 @@
-import {
-  Boxes,
-  CircleAlert,
-  Package,
-  ShoppingCart,
-  TrendingUp,
-} from "lucide-react";
+import Link from "next/link";
+import { Plus, Sprout } from "lucide-react";
 import { requerirAdmin } from "@/lib/seguridad/requerirAdmin";
 import { obtenerConfiguracionGeneral } from "@/servicios/configuracion/obtenerConfiguracionGeneral";
 import { obtenerResumenDashboard } from "@/servicios/dashboard/obtenerResumenDashboard";
@@ -12,19 +7,17 @@ import { obtenerProductosCriticos } from "@/servicios/dashboard/obtenerProductos
 import { obtenerPedidosRecientes } from "@/servicios/dashboard/obtenerPedidosRecientes";
 import { obtenerMovimientosRecientes } from "@/servicios/dashboard/obtenerMovimientosRecientes";
 import { obtenerVentasPorDia } from "@/servicios/dashboard/obtenerVentasPorDia";
-import { formatearMoneda } from "@/lib/utilidades/formatearMoneda";
-import { EncabezadoPagina } from "@/componentes/ui/EncabezadoPagina";
-import { PanelSeccion } from "@/componentes/ui/PanelSeccion";
-import { TarjetaMetrica } from "@/componentes/dashboard/TarjetaMetrica";
 import { GraficoVentas } from "@/componentes/dashboard/GraficoVentas";
 import { ListaStockCritico } from "@/componentes/dashboard/ListaStockCritico";
 import { ListaPedidosRecientes } from "@/componentes/dashboard/ListaPedidosRecientes";
 import { ListaMovimientosRecientes } from "@/componentes/dashboard/ListaMovimientosRecientes";
+import { ResumenOperativo } from "@/componentes/dashboard/ResumenOperativo";
+import { SeccionInicioAdmin } from "@/componentes/dashboard/SeccionInicioAdmin";
 
-export const metadata = { title: "Dashboard" };
+export const metadata = { title: "Inicio de administración" };
 
-export default async function PaginaDashboard() {
-  const usuario = await requerirAdmin();
+export default async function PaginaInicioAdmin() {
+  await requerirAdmin();
 
   const [configuracion, resumen, criticos, pedidos, movimientos, ventas] =
     await Promise.all([
@@ -36,97 +29,54 @@ export default async function PaginaDashboard() {
       obtenerVentasPorDia(),
     ]);
 
-  const { moneda, locale } = configuracion;
+  const { nombreComercio, moneda, locale } = configuracion;
 
   return (
-    <div className="space-y-6">
-      <EncabezadoPagina
-        titulo={`Hola, ${usuario.nombre ?? usuario.email}`}
-        descripcion="Resumen del mes en curso y lo que requiere atención."
-      />
-
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        <TarjetaMetrica
-          etiqueta="Vendido del mes"
-          valor={formatearMoneda(resumen.totalVendidoPeriodo, moneda, locale)}
-          tono="exito"
-          icono={<TrendingUp className="h-4 w-4" strokeWidth={1.75} />}
-        />
-        <TarjetaMetrica
-          etiqueta="Pedidos del mes"
-          valor={String(resumen.pedidosPeriodo)}
-          icono={<ShoppingCart className="h-4 w-4" strokeWidth={1.75} />}
-          href="/admin/pedidos"
-        />
-        <TarjetaMetrica
-          etiqueta="Pedidos pendientes"
-          valor={String(resumen.pedidosPendientes)}
-          tono={resumen.pedidosPendientes > 0 ? "alerta" : "neutral"}
-          icono={<ShoppingCart className="h-4 w-4" strokeWidth={1.75} />}
-          href="/admin/pedidos"
-        />
-        <TarjetaMetrica
-          etiqueta="Productos activos"
-          valor={String(resumen.productosActivos)}
-          icono={<Package className="h-4 w-4" strokeWidth={1.75} />}
-          href="/admin/productos"
-        />
-        <TarjetaMetrica
-          etiqueta="Sin stock"
-          valor={String(resumen.productosSinStock)}
-          tono={resumen.productosSinStock > 0 ? "peligro" : "neutral"}
-          icono={<CircleAlert className="h-4 w-4" strokeWidth={1.75} />}
-          href="/admin/stock"
-        />
-        <TarjetaMetrica
-          etiqueta="Stock bajo"
-          valor={String(resumen.productosStockBajo)}
-          tono={resumen.productosStockBajo > 0 ? "alerta" : "neutral"}
-          icono={<Boxes className="h-4 w-4" strokeWidth={1.75} />}
-          href="/admin/stock"
-        />
-      </div>
-
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2">
-          <PanelSeccion
-            titulo="Ventas de los últimos 14 días"
-            descripcion="Pedidos no cancelados por día."
-          >
-            <GraficoVentas datos={ventas} moneda={moneda} locale={locale} />
-          </PanelSeccion>
+    <div className="space-y-5 font-sans [--barra-ventas:#396345]">
+      <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 py-2 sm:py-3">
+        <div className="flex min-w-0 flex-1 basis-56 items-center gap-3 sm:gap-4">
+          <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#e6eee4] text-[#284832]">
+            <Sprout aria-hidden="true" className="size-6" strokeWidth={1.75} />
+          </span>
+          <div className="min-w-0">
+            <h1 className="font-semibold tracking-tight text-zinc-950 [overflow-wrap:anywhere] text-2xl sm:text-[2rem]">
+              {nombreComercio}
+            </h1>
+            <p className="mt-0.5 text-sm text-zinc-600">Administración de stock y pedidos</p>
+          </div>
         </div>
-        <PanelSeccion
-          titulo="Requiere atención"
-          descripcion="Productos con stock crítico."
-          enlace="/admin/stock"
+        <Link
+          href="/admin/pedidos/nuevo"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#284832] px-4 text-sm font-medium text-white hover:bg-[#1f3928] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#284832]"
         >
+          <Plus aria-hidden="true" className="size-4" />
+          Nuevo pedido
+        </Link>
+      </header>
+
+      <ResumenOperativo resumen={resumen} moneda={moneda} locale={locale} />
+
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <SeccionInicioAdmin titulo="Stock para reponer" enlace="/admin/stock" textoEnlace="Ver stock">
           <ListaStockCritico productos={criticos} />
-        </PanelSeccion>
+        </SeccionInicioAdmin>
+        <SeccionInicioAdmin
+          titulo="Ventas por día"
+          descripcion="Últimos 14 días · Pedidos no cancelados"
+          enlace="/admin/reportes"
+          textoEnlace="Ver reportes"
+        >
+          <GraficoVentas datos={ventas} moneda={moneda} locale={locale} />
+        </SeccionInicioAdmin>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <PanelSeccion
-          titulo="Pedidos recientes"
-          enlace="/admin/pedidos"
-          textoEnlace="Ver pedidos"
-        >
-          <ListaPedidosRecientes
-            pedidos={pedidos}
-            moneda={moneda}
-            locale={locale}
-          />
-        </PanelSeccion>
-        <PanelSeccion
-          titulo="Movimientos recientes"
-          enlace="/admin/movimientos"
-          textoEnlace="Ver movimientos"
-        >
-          <ListaMovimientosRecientes
-            movimientos={movimientos}
-            locale={locale}
-          />
-        </PanelSeccion>
+      <div className="grid gap-5 lg:grid-cols-2">
+        <SeccionInicioAdmin titulo="Pedidos recientes" enlace="/admin/pedidos" textoEnlace="Ver pedidos">
+          <ListaPedidosRecientes pedidos={pedidos} moneda={moneda} locale={locale} />
+        </SeccionInicioAdmin>
+        <SeccionInicioAdmin titulo="Movimientos de stock" enlace="/admin/movimientos" textoEnlace="Ver movimientos">
+          <ListaMovimientosRecientes movimientos={movimientos} locale={locale} />
+        </SeccionInicioAdmin>
       </div>
     </div>
   );

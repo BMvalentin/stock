@@ -16,6 +16,7 @@ export function ListaStockCritico({
   if (productos.length === 0) {
     return (
       <EstadoVacio
+        compacto
         titulo="Sin productos críticos"
         descripcion="Todos los productos activos tienen stock suficiente."
       />
@@ -34,7 +35,7 @@ export function ListaStockCritico({
           <li key={producto.id}>
             <Link
               href={`/admin/productos/${producto.id}`}
-              className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2.5 first:pt-0 last:pb-0"
+              className="flex min-h-11 flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2.5 hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-zinc-600"
             >
               <div className="min-w-0 flex-1 basis-24">
                 <p className="truncate text-sm font-medium text-zinc-900">
@@ -46,7 +47,8 @@ export function ListaStockCritico({
                 </p>
               </div>
               <div className="flex max-w-full flex-wrap items-center gap-2">
-                <span className="text-xs text-zinc-500">
+                <span className="text-xs tabular-nums text-zinc-600">
+                  <span className="sr-only">Stock actual y mínimo </span>
                   {producto.stockActual}/{producto.stockMinimo}
                 </span>
                 <Etiqueta tono={TONOS_ESTADO_STOCK[estado]}>

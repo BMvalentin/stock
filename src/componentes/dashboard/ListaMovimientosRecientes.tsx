@@ -17,6 +17,7 @@ export function ListaMovimientosRecientes({
   if (movimientos.length === 0) {
     return (
       <EstadoVacio
+        compacto
         titulo="Sin movimientos"
         descripcion="Los ingresos, egresos y ventas aparecerán acá."
       />
@@ -43,7 +44,7 @@ export function ListaMovimientosRecientes({
             <Etiqueta tono={TONOS_TIPO_MOVIMIENTO[movimiento.tipo]}>
               {ETIQUETAS_TIPO_MOVIMIENTO[movimiento.tipo]}
             </Etiqueta>
-            <span className="w-10 text-right text-sm font-medium text-zinc-900">
+            <span className="min-w-10 text-right text-sm font-medium tabular-nums text-zinc-900">
               {movimiento.cantidad}
             </span>
           </div>

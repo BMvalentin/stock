@@ -25,6 +25,7 @@ export function ListaPedidosRecientes({
   if (pedidos.length === 0) {
     return (
       <EstadoVacio
+        compacto
         titulo="Sin pedidos todavía"
         descripcion="Los pedidos creados aparecerán acá."
       />
@@ -37,7 +38,7 @@ export function ListaPedidosRecientes({
         <li key={pedido.id}>
           <Link
             href={`/admin/pedidos/${pedido.id}`}
-            className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2.5 first:pt-0 last:pb-0"
+            className="flex min-h-11 flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2.5 hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-zinc-600"
           >
             <div className="min-w-0 flex-1 basis-24">
               <p className="truncate text-sm font-medium text-zinc-900">
@@ -49,12 +50,13 @@ export function ListaPedidosRecientes({
             </div>
             <div className="flex max-w-full flex-wrap items-center gap-2">
               <Etiqueta tono={TONOS_ESTADO_PEDIDO[pedido.estado]}>
+                <span className="sr-only">Pedido </span>
                 {ETIQUETAS_ESTADO_PEDIDO[pedido.estado]}
               </Etiqueta>
               <Etiqueta tono={TONOS_ESTADO_PAGO[pedido.estadoPago]}>
-                {ETIQUETAS_ESTADO_PAGO[pedido.estadoPago]}
+                Pago {ETIQUETAS_ESTADO_PAGO[pedido.estadoPago].toLowerCase()}
               </Etiqueta>
-              <span className="text-sm font-medium text-zinc-900">
+              <span className="text-sm font-medium tabular-nums text-zinc-900">
                 {formatearMoneda(pedido.total, moneda, locale)}
               </span>
             </div>
